@@ -1,0 +1,88 @@
+.project-card-preview {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 10px 10px 0 0;
+  border-bottom: 1px solid var(--browse-rule);
+  background: var(--browse-preview);
+}
+
+.project-card-preview[data-layout] {
+  background:
+    radial-gradient(ellipse at 50% 20%, var(--cover-glow), transparent 76%),
+    var(--cover-base);
+}
+
+.project-cover-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.project-card-preview .project-image-fallback {
+  color: var(--browse-muted);
+  font-size: 28px;
+}
+
+.project-card-preview[data-layout="portrait"] > .project-cover-art {
+  width: auto;
+  max-width: 100%;
+  height: 88%;
+  border-radius: 10% / 6%;
+  object-fit: contain;
+}
+
+.project-cover-phone {
+  position: relative;
+  height: 88%;
+  aspect-ratio: var(--cover-ratio, .58);
+  border-radius: 14% / 8%;
+  background: #111316;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--cover-glow) 60%, #b1b1bd),
+    0 5px 13px #0005;
+}
+
+.project-cover-screen {
+  position: absolute;
+  inset: 2% 3.5%;
+  overflow: hidden;
+  border-radius: 7% / 4.5%;
+  background: var(--cover-base);
+}
+
+.project-cover-screen > .project-cover-art {
+  object-fit: contain;
+}
+
+.project-cover-crop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+}
+
+/* Fit the selected region to the cover before sizing the source sheet. */
+.project-cover-crop-area {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, calc(100cqh * var(--cover-crop-ratio)));
+  aspect-ratio: var(--cover-crop-ratio);
+  overflow: hidden;
+  transform: translate(-50%, -50%);
+}
+
+.project-cover-crop-area > img {
+  position: absolute;
+  top: var(--cover-source-top);
+  left: var(--cover-source-left);
+  width: var(--cover-source-width);
+  height: auto;
+  max-width: none;
+}

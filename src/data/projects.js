@@ -2,6 +2,7 @@ export const projects = [
   {
     id: 23,
     name: "Pokémon 30",
+    highlight: true,
     windowTheme: {
       image: "/pokemon30/level-select-sheet.png",
       position: "center 12%",
@@ -168,11 +169,12 @@ export const projects = [
     },
     id: 1,
     name: "Nintendo Super Mario Galaxy",
+    portfolioCategories: ["engineering"],
     windowTheme: { accent: "#2264b4", accentDark: "#9bc9ff", position: "center 35%" },
     highlight: true,
     portfolioRank: 1,
     iconImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Mario_Series_Logo.svg/960px-Mario_Series_Logo.svg.png",
-    description: "Super Mario Galaxy collaboration with McDonald's.",
+    description: "Led frontend development and technical delivery for the global Super Mario Galaxy Happy Meal game.",
     projectType: "Digital Experience",
     date: "2026",
     role: "Frontend Developer / Lead Technical Delivery",
@@ -291,6 +293,7 @@ export const projects = [
   {
     id: 1,
     name: "TinyTAN BTS",
+    portfolioCategories: ["engineering"],
     windowTheme: { accent: "#7850ac", accentDark: "#d2b0ff", position: "center 40%" },
     highlight: true,
     portfolioRank: 8,
@@ -353,6 +356,7 @@ export const projects = [
   {
     id: 2,
     name: "Playmobil",
+    portfolioCategories: ["engineering"],
     windowTheme: { accent: "#0873a9", accentDark: "#83d6ff", position: "center 40%" },
     highlight: true,
     portfolioRank: 7,
@@ -418,6 +422,13 @@ export const projects = [
   {
     id: 3,
     name: "Jurassic World: Chaos Theory",
+    portfolioCategories: ["engineering"],
+    cardCover: {
+      layout: "phone",
+      base: "#172122",
+      glow: "#435549",
+      crop: { x: 0, y: 0, width: 524, height: 900, sourceWidth: 1600 },
+    },
     windowTheme: { accent: "#22754e", accentDark: "#94ddb2", position: "center 35%" },
     portfolioRank: 3,
     iconImage: "/jurassic-logo.webp",
@@ -525,7 +536,13 @@ export const projects = [
     "TMDB API",
     "Vercel",
   ],
-   images: [{ url: "/mn1.png" }, { url: "/mn2.jpeg" },{ url: "/mn3.jpeg" },{ url: "/mn4.jpeg" },{ url: "/mn5.jpeg" }],
+  images: [
+    { url: "/mn1.png" },
+    { url: "/mn2.jpeg", isVertical: true },
+    { url: "/mn3.jpeg", isVertical: true },
+    { url: "/mn4.jpeg", isVertical: true },
+    { url: "/mn5.jpeg", isVertical: true },
+  ],
   links: [
     {
       label: "Explore Movie Nights",
@@ -542,7 +559,7 @@ export const projects = [
   iconImage: "/ai-projects/galactic-jumpers.png",
   description:
     "Turned an early JavaScript platformer prototype into a complete browser game, combining frontend engineering, product design and iterative development.",
-  projectType: "Interactive Web Product",
+  projectType: "Browser Game",
   category: "personal",
   portfolioCategories: ["engineering", "design", "ai"],
   date: "2024 prototype → 2026 game",
@@ -569,12 +586,12 @@ export const projects = [
   ],
   images: [
     { url: "/gj1.jpeg" },
-    { url: "/gj2.jpeg" },
-    { url: "/gj3.jpeg" },
-    { url: "/gj4.jpeg" },
-    { url: "/gj5.jpeg" },
-    { url: "/gj6.jpeg" },
-    { url: "/gj8.jpeg" },
+    { url: "/gj2.jpeg", isVertical: true },
+    { url: "/gj3.jpeg", isVertical: true },
+    { url: "/gj4.jpeg", isVertical: true },
+    { url: "/gj5.jpeg", isVertical: true },
+    { url: "/gj6.jpeg", isVertical: true },
+    { url: "/gj8.jpeg", isVertical: true },
   ],
   links: [
     {
@@ -594,7 +611,7 @@ export const projects = [
   iconImage: "/ai-projects/roxie.png",
   description:
     "Designed and built an audio-first browser game, turning a creative concept into an interactive product through rapid prototyping, UX decisions and iterative development.",
-  projectType: "Interactive Web Product",
+  projectType: "Browser Game",
   category: "personal",
   portfolioCategories: ["engineering", "design", "ai"],
   date: "2026",
@@ -618,51 +635,44 @@ export const projects = [
     "CSS",
     "Vercel",
   ],
-    images: [{ url: "/roxie1.jpeg" }, { url: "/roxie2.jpeg" },{ url: "/roxie3.jpeg" },{ url: "/roxie4.jpeg" }],
-    links: [
-      { label: "Play the game", url: "https://the-sound-adventures-of-roxy.vercel.app/" },
-    
-    ],
-  },
-  {
-    id: 20,
-    name: "Codeline",
-    portfolioRank: 22,
-    icon: "💻",
-    iconImage: "/ai-projects/codeline.svg",
-    description: "A company website for my independent web and design practice, created with AI-assisted development.",
-    projectType: "Company Website",
-    category: "personal",
-    portfolioCategories: ["engineering", "design"],
-    date: "2026",
-    role: "Creator / Design Direction & AI-assisted Development",
-    details:
-      "Created a website for Codeline, my independent practice offering websites, digital campaign work and print design. Used AI-assisted development to turn the visual direction and content into a responsive site that presents services, selected work and a direct way to get in touch.",
-    focusAreas: [
-      "AI-assisted Development",
-      "Design Direction",
-      "Content Structure",
-      "Responsive Web Design",
-      "Business Communication",
-    ],
-    techStack: ["Next.js", "React", "CSS", "Vercel"],
     images: [
       {
-        url: "/codeline-google.png",
-        caption: "Codeline homepage introducing the web, digital and print practice.",
+        url: "/project-assets/roxie-start.jpg",
+        caption: "Roxie’s title screen at Rainwood Stop.",
+        isWide: true,
+        sourceLabel: "The Sound Adventures of Roxie",
+        sourceUrl: "https://the-sound-adventures-of-roxy.vercel.app/",
+        credit: "Screenshots captured from the live game.",
       },
       {
-        url: "/codeline-google2.png",
-        caption: "Codeline services: websites and digital campaign work.",
+        url: "/project-assets/roxie-rainwood.jpg",
+        caption: "The field journal tracks sounds to discover at Rainwood Stop.",
+        sourceLabel: "The Sound Adventures of Roxie",
+        sourceUrl: "https://the-sound-adventures-of-roxy.vercel.app/",
+      },
+      {
+        url: "/project-assets/roxie-lantern.jpg",
+        caption: "Exploring Lantern Hills at sunset.",
+        sourceLabel: "The Sound Adventures of Roxie",
+        sourceUrl: "https://the-sound-adventures-of-roxy.vercel.app/",
+      },
+      {
+        url: "/project-assets/roxie-destinations.jpg",
+        caption: "The destination picker introduces each location and its soundscape.",
+        isWide: true,
+        sourceLabel: "The Sound Adventures of Roxie",
+        sourceUrl: "https://the-sound-adventures-of-roxy.vercel.app/",
       },
     ],
     links: [
-      { label: "Visit Codeline", url: "https://codeline-digital.vercel.app/" },
+      { label: "Play the game", url: "https://the-sound-adventures-of-roxy.vercel.app/" },
     ],
   },
   {
     id: 5,
     name: "Warner Bros. MultiVersus",
+    portfolioCategories: ["engineering"],
+    cardCover: { layout: "portrait", base: "#201d35", glow: "#51456b" },
     portfolioRank: 11,
     iconImage: "/multiversus-logo.svg",
     description: "Warner Bros. MultiVersus Happy Meal promotion.",
@@ -751,6 +761,8 @@ export const projects = [
   {
     id: 6,
     name: "Captain America: Brave New World",
+    portfolioCategories: ["engineering"],
+    cardCover: { imageIndex: 1, layout: "phone", base: "#182538", glow: "#405573", ratio: .704 },
     portfolioRank: 13,
     iconImage: "https://www.pngall.com/wp-content/uploads/2016/05/Captain-America-PNG-HD.png",
     description:
@@ -867,7 +879,7 @@ export const projects = [
     name: "FAMA",
     portfolioRank: 17,
     icon: "🎬",
-    description: "Film and media arts production project.",
+    description: "Designed and built a bilingual website for a film studio, featuring its films, reels and production services.",
     projectType: "Website",
     portfolioCategories: ["engineering", "design"],
     date: "2024",
@@ -881,11 +893,27 @@ export const projects = [
       "Technical Delivery",
     ],
     techStack: ["React", "CSS", "Tailwind CSS", "JavaScript", "JSON"],
-    links: [{ label: "FAMA's Website", url: "https://famafilm.pl" }],
+    links: [{ label: "Visit FAMA Film", url: "https://fama2027.vercel.app/" }],
     images: [
-      { url: "/fama1.png" },
       {
-        url: "/fama2.png",
+        url: "/project-assets/fama-home.jpg",
+        caption: "FAMA Film’s homepage with its full-screen showreel.",
+        isWide: true,
+        sourceLabel: "FAMA Film website",
+        sourceUrl: "https://fama2027.vercel.app/",
+        credit: "Website screenshots. Film imagery shown on the site is credited to FAMA Film and its production partners.",
+      },
+      {
+        url: "/project-assets/fama-work.jpg",
+        caption: "Selected films in the studio’s portfolio.",
+        sourceLabel: "FAMA Film website",
+        sourceUrl: "https://fama2027.vercel.app/",
+      },
+      {
+        url: "/project-assets/fama-studio.jpg",
+        caption: "The studio page introduces the team behind FAMA Film.",
+        sourceLabel: "FAMA Film website",
+        sourceUrl: "https://fama2027.vercel.app/",
       },
     ],
   },
@@ -925,6 +953,8 @@ export const projects = [
   {
     id: 10,
     name: "Disney Elemental",
+    portfolioCategories: ["engineering"],
+    cardCover: { imageIndex: 3 },
     portfolioRank: 16,
     iconImage: "/elemental-logo.png",
     description:
@@ -992,12 +1022,20 @@ export const projects = [
         "sourceLabel": "icantdrawhands — Elemental case study",
         "sourceUrl": "https://www.icantdrawhands.com/work/elemental",
         "isVertical": true
+      },
+      {
+        "url": "https://images-cdn.ispot.tv/ad/1XmN/default-large.jpg",
+        "caption": "Ember and Wade in the Elemental Happy Meal commercial.",
+        "credit": "McDonald's and Disney/Pixar. Commercial still archived by iSpot.",
+        "sourceLabel": "iSpot — McDonald's Elemental Happy Meal commercial",
+        "sourceUrl": "https://www.ispot.tv/ad/1XmN/mcdonalds-happy-meal-elemental"
       }
     ],
   },
   {
     id: 11,
     name: "Roblox Adopt Me!",
+    portfolioCategories: ["engineering"],
     portfolioRank: 15,
     iconImage: "/adoptme-logo.png",
     description: "Adopt Me! partnership campaign with McDonald's Happy Meal.",
@@ -1057,6 +1095,8 @@ export const projects = [
   {
     id: 12,
     name: "Squishmallows",
+    portfolioCategories: ["engineering"],
+    cardCover: { layout: "phone", base: "#243f44", glow: "#477670", ratio: .62 },
     portfolioRank: 14,
     iconImage: "/sq-3.png",
     description:
@@ -1142,6 +1182,7 @@ export const projects = [
   {
     id: 13,
     name: "FICO",
+    portfolioCategories: ["engineering"],
     portfolioRank: 9,
     iconImage: "/fico-logo.png",
     description: "Redesign and frontend development for FICO.com page.",
@@ -1170,6 +1211,7 @@ export const projects = [
   {
     id: 15,
     name: "Menusso",
+    portfolioCategories: ["engineering"],
     portfolioRank: 19,
     iconImage: "/menusso-logo.png",
     description: "Menusso, the complete restaurant menu system.",
@@ -1257,6 +1299,7 @@ export const projects = [
   {
     id: 16,
     name: "Zulkefly",
+    cardCover: { layout: "portrait", base: "#262527", glow: "#464343" },
     portfolioRank: 24,
     iconImage:
       "https://cdn.brandfetch.io/frontierdanceland.com/fallback/lettermark/theme/dark/h/256/w/256/icon?c=1bfwsmEH20zzEfSNTed",
@@ -1297,7 +1340,7 @@ export const projects = [
       "Personal digital CV and portfolio website you are currently viewing, created using AI-assisted design and development workflows.",
     projectType: "Personal Portfolio Website",
     category: "personal",
-    portfolioCategories: ["engineering", "design"],
+    portfolioCategories: ["engineering", "design", "ai"],
     date: "2026",
     role: "Frontend Developer / Digital Specialist",
     details:
@@ -1318,6 +1361,58 @@ export const projects = [
       { url: "/digitalspace2.png" },
     ],
   },
+  {
+    id: 24,
+    name: "Personal Logo",
+    cardCover: { layout: "portrait", base: "#fff", glow: "#fff" },
+    iconImage: "/project-assets/personal-logo/mark.svg",
+    description: "Logo design for kkplak development and Codeline, with light and dark studies of both marks.",
+    projectType: "Logo Design",
+    category: "personal",
+    portfolioCategories: ["design"],
+    date: "2024",
+    role: "Designer",
+    focusAreas: ["Visual Research", "Logo Design", "Visual Identity", "Layout Design"],
+    techStack: ["Figma", "Adobe InDesign"],
+    images: [
+      {
+        url: "/project-assets/personal-logo/mark.svg",
+        caption: "The standalone Codeline mark.",
+      },
+      {
+        url: "/project-assets/personal-logo/study-03.svg",
+        caption: "Monogram study on a light background.",
+        isVertical: true,
+        crop: { x: 95, y: 150, width: 400, height: 500, sourceWidth: 595 },
+      },
+      {
+        url: "/project-assets/personal-logo/study-04.svg",
+        caption: "Monogram study on a dark background.",
+        isVertical: true,
+        crop: { x: 99, y: 110, width: 400, height: 500, sourceWidth: 595 },
+      },
+      {
+        url: "/project-assets/personal-logo/study-07.svg",
+        caption: "Codeline logo and wordmark on a light background.",
+        isVertical: true,
+        crop: { x: 135, y: 110, width: 320, height: 400, sourceWidth: 595 },
+      },
+      {
+        url: "/project-assets/personal-logo/study-08.svg",
+        caption: "Codeline logo and wordmark on a dark background.",
+        isVertical: true,
+        crop: { x: 135, y: 110, width: 320, height: 400, sourceWidth: 595 },
+      },
+    ],
+  },
 ];
+
+function latestProjectYear(date) {
+  return Math.max(0, ...(date?.match(/\b\d{4}\b/g) ?? []).map(Number));
+}
+
+export const rankedProjects = [...projects].sort((a, b) =>
+  latestProjectYear(b.date) - latestProjectYear(a.date) ||
+  (a.portfolioRank ?? Infinity) - (b.portfolioRank ?? Infinity));
 
 export default projects;

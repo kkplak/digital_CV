@@ -1,6 +1,42 @@
 // Editorial copy grounded in each project's existing details, role and focus areas.
 // Use names as keys: the original project data contains duplicate numeric IDs.
 export const projectStories = {
+  'Personal Logo': {
+    layout: 'identity',
+    lead: 'I designed these logos for my sole proprietorship, registered as kkplak development in Poland (2023–2024) and later as Codeline in Switzerland (2024–2026).',
+    sections: [{
+      heading: 'Research and inspiration',
+      layout: 'reference',
+      paragraphs: [
+        'Paul Nicholson’s Aphex Twin logo was my starting point. I was interested in how its curved silhouette turns a single letter into a symbol. That gave me a way to think about my own initials and the C in Codeline as shapes that could stand on their own.',
+      ],
+      images: [{
+        url: 'https://www.logodesignlove.com/wp-content/uploads/2021/11/aphex-twin-logo-construction-01.jpg',
+        caption: 'Aphex Twin logo construction by Paul Nicholson.',
+        credit: 'Aphex Twin logo and construction drawing by Paul Nicholson. Reproduced by Logo Design Love.',
+        sourceLabel: 'Logo Design Love · Aphex Twin',
+        sourceUrl: 'https://www.logodesignlove.com/aphex-twin',
+        isVertical: true,
+      }],
+    }, {
+      heading: 'The two marks',
+      paragraphs: [
+        'For kkplak development, I drew the second K as a less-than sign (<), bringing the shape of a code bracket into the monogram. For Codeline, I extended the lower stroke of the C to echo the line in the name.',
+      ],
+      images: [{
+        url: '/project-assets/personal-logo/monogram-construction.svg',
+        caption: 'Reconstructed monogram study. The violet shape highlights the second K.',
+      }, {
+        url: '/project-assets/personal-logo/codeline-construction.svg',
+        caption: 'Reconstructed Codeline study. The violet area highlights the extended lower stroke.',
+      }],
+    }, {
+      heading: 'Light and dark studies',
+      paragraphs: [
+        'The original boards compare black-on-white and white-on-black versions. They show how the double K works inside a circle and as a small standalone mark, and how the Codeline symbol pairs with its wordmark.',
+      ],
+    }],
+  },
   'Pokémon 30': {
     layout: 'feature',
     gallery: 'portrait',
@@ -141,17 +177,6 @@ export const projectStories = {
     ],
   }],
 },
-  Codeline: {
-    layout: 'report',
-    lead: 'I used AI-assisted development to create Codeline’s company website and introduce my independent web and design practice: what I offer, the work behind it and how to get in touch.',
-    sections: [{
-      heading: 'A clear introduction to the business',
-      paragraphs: ['The site presents website development, digital campaign work and print design through concise service descriptions and selected projects. I shaped the content and visual direction around helping a potential client understand the offer and start a conversation.'],
-    }, {
-      heading: 'From direction to implementation',
-      paragraphs: ['I guided the product and design decisions, reviewed the generated implementation and tested the site as I refined its layout and copy. The project shows how I apply the same AI-assisted workflow to a focused business website as well as more complex personal apps and games.'],
-    }],
-  },
   'Warner Bros. MultiVersus': {
     layout: 'feature',
     gallery: 'spread',

@@ -1,88 +1,95 @@
 import useWindowAccessibility from '../hooks/useWindowAccessibility';
-import { useId, useState, useRef } from 'react';
+import { useId, useLayoutEffect, useState, useRef } from 'react';
 import './ProjectsWindow.css';
-import projects from '../data/projects';
+import { rankedProjects } from '../data/projects';
+import ProjectCover from './ProjectCover';
 import HighlightBadge from './HighlightBadge';
+import ProjectDetail from './ProjectDetail';
 
-// Curated for scope, ownership and delivery evidence; collection order stays independent.
-const rankedProjects = [...projects].sort((a, b) =>
-  (a.portfolioRank ?? Infinity) - (b.portfolioRank ?? Infinity));
+const workCollections = [
+  { id: 'engineering', label: 'Engineering', matches: project => project.portfolioCategories?.includes('engineering') },
+  { id: 'design', label: 'Design', matches: project => project.portfolioCategories?.includes('design') },
+  { id: 'ai', label: 'AI-assisted', matches: project => project.portfolioCategories?.includes('ai') },
+];
 
-const portfolioCategories = [
+const collections = [
+  { id: 'all', label: 'All' },
+  ...workCollections,
   {
-    id: 'engineering',
-    label: 'Software Engineering',
-    shortLabel: 'Engineering',
-    color: '#6595ca',
-  },
-  {
-    id: 'design',
-    label: 'Product & UI Design',
-    shortLabel: 'Design',
-    color: '#c48395',
-  },
-  {
-    id: 'specialist',
-    label: 'Specialist Practice',
-    shortLabel: 'Specialist',
-    color: '#9f89c7',
-  },
-  {
-    id: 'ai',
-    label: 'AI-assisted Development',
-    shortLabel: 'Product',
-    color: '#79ae9f',
+    id: 'other',
+    label: 'Other Work',
+    matches: project => !workCollections.some(collection => collection.matches(project)),
   },
 ];
 
-function CollectionIcon({ all = false }) {
-  return <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-    {all ? <><rect x="3" y="3" width="7" height="7" rx="1.6" fill="currentColor" /><rect x="14" y="3" width="7" height="7" rx="1.6" fill="currentColor" opacity=".75" /><rect x="3" y="14" width="7" height="7" rx="1.6" fill="currentColor" opacity=".75" /><rect x="14" y="14" width="7" height="7" rx="1.6" fill="currentColor" /></> : <><path d="M2.5 6a2 2 0 0 1 2-2h5l2.3 2.5h7.7a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2Z" fill="currentColor" opacity=".75" /><path d="M2.5 10a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2Z" fill="currentColor" /><path d="M4.5 8.5h15" stroke="white" strokeOpacity=".4" strokeLinecap="round" /></>}
-  </svg>;
+function ProjectCard({ project, onClick }) {
+  const titleId = useId();
+  const metadataId = useId();
+  const isPersonal = project.category === 'personal';
+  return (
+    <button
+      type="button"
+      className="project-card"
+      aria-labelledby={titleId}
+      aria-describedby={metadataId}
+      onClick={onClick}
+    >
+      <ProjectCover project={project} />
+      <span className="project-card-copy">
+        <span className="project-card-title" id={titleId}>
+          {project.name}
+          {project.highlight && <HighlightBadge />}
+        </span>
+        <span className="project-card-meta" id={metadataId}>
+          <span className="project-card-scope" data-scope={isPersonal ? 'personal' : 'professional'}>
+            {isPersonal ? 'Personal' : 'Professional'}
+          </span>
+          {project.date && <span> · {project.date}</span>}
+        </span>
+      </span>
+    </button>
+  );
 }
 
-const getPortfolioCategories = (project) => {
-  if (Array.isArray(project.portfolioCategories)) return project.portfolioCategories;
-  if (project.portfolioCategory) return [project.portfolioCategory];
-
-  const searchableText = [project.role, project.projectType, ...(project.focusAreas || [])]
-    .filter(Boolean)
-    .join(' ')
-    .toLowerCase();
-
-  if (searchableText.includes('ui designer') || searchableText.includes('web design')) {
-    return ['design'];
-  }
-
-  if (searchableText.includes('accessibility research')
-    || project.role?.toLowerCase() === 'quality assurance'
-    || searchableText.includes('creative coding')
-    || searchableText.includes('shader')
-    || searchableText.includes('filmmaking')) {
-    return ['specialist'];
-  }
-
-  return ['engineering'];
-};
-
-export default function ProjectsWindow({ onClose, onMinimize, onMaximize, isMaximized, onProjectClick, theme }) {
+export default function ProjectsWindow({
+  onClose, onMinimize, onMaximize, isMaximized, onProjectClick,
+  project, navigation, onBrowse, onNavigate, theme,
+}) {
   const [isDragging, setIsDragging] = useState(false);
-  const [position, setPosition] = useState({ x: 130, y: 80 });
+  const [position, setPosition] = useState({ x: 100, y: 64 });
   const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
-  const [activeCategory, setActiveCategory] = useState('all');
+  const [activeCollection, setActiveCollection] = useState('all');
   const windowRef = useRef(null);
-  const filesRef = useRef(null);
-  const filesId = useId();
-  const categories = [{ id: 'all', label: 'All projects', shortLabel: 'All projects', color: '#bb8c63' }, ...portfolioCategories];
-  const currentCategory = categories.find(category => category.id === activeCategory);
-  const selectCategory = category => {
-    setActiveCategory(category);
-    if (filesRef.current) filesRef.current.scrollTop = 0;
+  const resultsRef = useRef(null);
+  const activeFilterRef = useRef(null);
+  const browsePosition = useRef(null);
+  const wasViewingProject = useRef(false);
+  const resultsId = useId();
+  const { windowProps, titleProps } = useWindowAccessibility({
+    windowRef, onClose: project ? onBrowse : onClose, isMaximized, setPosition,
+  });
+
+  useLayoutEffect(() => {
+    if (!project && wasViewingProject.current) {
+      const position = browsePosition.current;
+      if (position) {
+        resultsRef.current.scrollTop = position.scrollTop;
+        position.card.focus({ preventScroll: true });
+      } else {
+        activeFilterRef.current?.focus({ preventScroll: true });
+      }
+      browsePosition.current = null;
+    }
+    wasViewingProject.current = Boolean(project);
+  }, [project]);
+
+  const collection = collections.find(item => item.id === activeCollection) ?? collections[0];
+  const visibleProjects = collection.matches ? rankedProjects.filter(collection.matches) : rankedProjects;
+
+  const openProject = (event, item) => {
+    browsePosition.current = { card: event.currentTarget, scrollTop: resultsRef.current.scrollTop };
+    onProjectClick(item, visibleProjects);
   };
-  const { windowProps, titleProps } = useWindowAccessibility({ windowRef, onClose, isMaximized, setPosition });
-  const visibleProjects = activeCategory === 'all'
-    ? rankedProjects
-    : projects.filter((project) => getPortfolioCategories(project).includes(activeCategory));
 
   const handleMouseDown = (e) => {
     if (isMaximized || e.target.closest('.window-controls')) return;
@@ -108,10 +115,6 @@ export default function ProjectsWindow({ onClose, onMinimize, onMaximize, isMaxi
     setIsDragging(false);
   };
 
-  const handleFileClick = (project) => {
-    onProjectClick(project);
-  };
-
   return (
     <>
       {isDragging && (
@@ -126,7 +129,7 @@ export default function ProjectsWindow({ onClose, onMinimize, onMaximize, isMaxi
         {...windowProps}
         className={`projects-window ${isMaximized ? 'maximized' : ''} ${theme?.windowAppearance || 'dark'}`}
         style={!isMaximized ? {
-          left: `${position.x}px`,
+          left: `clamp(0px, ${position.x}px, calc(100vw - var(--projects-width) - 12px))`,
           top: `${position.y}px`
         } : {}}
         onMouseMove={handleMouseMove}
@@ -142,62 +145,55 @@ export default function ProjectsWindow({ onClose, onMinimize, onMaximize, isMaxi
             <button type="button" aria-label={"Minimize " + 'Projects'} title="Minimize" className="control-btn minimize" onClick={onMinimize}></button>
             <button type="button" aria-label={(isMaximized ? "Restore size of " : "Maximize ") + 'Projects'} title={isMaximized ? "Restore size" : "Maximize"} className="control-btn maximize" onClick={onMaximize}></button>
           </div>
-          <div {...titleProps} className="window-title">Projects</div>
+          <div {...titleProps} className="window-title">
+            Projects{project && <span className="a11y-only"> — {project.name}</span>}
+          </div>
           <div className="window-controls-spacer"></div>
         </div>
 
-        {/* Window Content */}
-        <div className="window-content">
-          <div className="projects-browser">
-            <aside className="projects-sidebar" aria-label="Project collections">
-              <p className="projects-sidebar-label">Browse</p>
-              <div className="projects-collections" role="group" aria-label="Project disciplines">
-                {categories.map(category => {
-                  const count = category.id === 'all' ? projects.length : projects.filter(project => getPortfolioCategories(project).includes(category.id)).length;
-                  return <button key={category.id} type="button"
-                    className={`projects-collection ${category.id === 'all' ? 'projects-collection-all' : 'projects-collection-child'} ${activeCategory === category.id ? 'active' : ''}`}
-                    style={{ '--collection-color': category.color }}
-                    aria-pressed={activeCategory === category.id}
-                    aria-controls={filesId}
-                    aria-label={`${category.label}, ${count} projects`}
-                    title={category.label}
-                    onClick={() => selectCategory(category.id)}>
-                    <span className="projects-collection-icon"><CollectionIcon all={category.id === 'all'} /></span>
-                    <span className="projects-collection-label">{category.shortLabel}</span>
-                    <span className="projects-collection-count" aria-hidden="true">{count}</span>
-                  </button>;
-                })}
-              </div>
-            </aside>
-
-            <div className="projects-files-pane">
-              <section ref={filesRef} id={filesId} className="projects-section" aria-label={currentCategory.label}>
-              <div className="projects-grid">
-                {visibleProjects.map((project) => (
-                  <button
-                    key={`${project.id}-${project.name}`}
-                    className="project-file"
-                    type="button"
-                    onClick={() => handleFileClick(project)}
-                    title={project.description}
-                  >
-                    {project.highlight && <HighlightBadge />}
-                    <div className="file-icon">
-                      {project.iconImage ? (
-                        <img src={project.iconImage} alt="" />
-                      ) : (
-                        project.icon
-                      )}
-                    </div>
-                    <div className="file-name">{project.name}</div>
-                  </button>
-                ))}
-              </div>
-              </section>
-              <div className="a11y-only" role="status" aria-live="polite" aria-atomic="true">{currentCategory.label}: {visibleProjects.length} {visibleProjects.length === 1 ? 'item' : 'items'}</div>
+        <div className="window-content projects-list" hidden={Boolean(project)}>
+          <div className="projects-toolbar">
+            <div className="projects-filters" role="group" aria-label="Project collections">
+              {collections.map(item => (
+                <button
+                  key={item.id}
+                  ref={item.id === collection.id ? activeFilterRef : null}
+                  type="button"
+                  aria-pressed={item.id === collection.id}
+                  aria-controls={resultsId}
+                  onClick={() => {
+                    setActiveCollection(item.id);
+                    resultsRef.current.scrollTop = 0;
+                  }}
+                >
+                  {item.label}
+                </button>
+              ))}
             </div>
           </div>
+
+          <section className="projects-section" ref={resultsRef} id={resultsId} aria-label="Project results">
+            <p className="projects-result-count" role="status">
+              {visibleProjects.length} {visibleProjects.length === 1 ? 'project' : 'projects'}
+            </p>
+            <div className="projects-grid">
+              {visibleProjects.map(item => (
+                <ProjectCard
+                  key={item.name}
+                  project={item}
+                  onClick={event => openProject(event, item)}
+                />
+              ))}
+            </div>
+          </section>
         </div>
+        {project && <ProjectDetail
+          project={project}
+          navigation={navigation}
+          onBrowse={onBrowse}
+          onNavigate={onNavigate}
+          theme={theme}
+        />}
       </div>
     </>
   );

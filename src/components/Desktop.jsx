@@ -7,7 +7,6 @@ import PDFWindow from './PDFWindow';
 import CVsWindow from './CVsWindow';
 import cvItSupportData from '../data/cvItSupport';
 import ProjectsWindow from './ProjectsWindow';
-import ProjectDetailWindow from './ProjectDetailWindow';
 import SettingsPopup from './SettingsPopup';
 import MemoriesWindow from './MemoriesWindow';
 import InterestsWindow from './InterestsWindow';
@@ -16,7 +15,7 @@ import TestimonialsWindow from './TestimonialsWindow';
 // import ChallengesWindow from './ChallengesWindow';
 // import ChallengeDetailWindow from './ChallengeDetailWindow';
 import OthersWindow from './OthersWindow';
-import projects from '../data/projects';
+import projects, { rankedProjects } from '../data/projects';
 import { jamesRecommendation, callumRecommendation } from '../data/testimonials';
 // import { getTodayHoliday } from '../data/holidays'; // Festive themes functionality disabled
 
@@ -53,7 +52,7 @@ export default function Desktop() {
   // const [isChallengeDetailMaximized, setIsChallengeDetailMaximized] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
-  const [isProjectDetailMaximized, setIsProjectDetailMaximized] = useState(false);
+  const [projectBrowseOrder, setProjectBrowseOrder] = useState(rankedProjects);
   const jurassicVideoRef = useRef(null);
   const [theme, setTheme] = useState({
     id: 1,
@@ -153,6 +152,7 @@ export default function Desktop() {
   const handleProjectsClose = () => {
     setIsProjectsOpen(false);
     setIsProjectsMaximized(false);
+    setSelectedProject(null);
   };
 
   const handleCVMinimize = () => {
@@ -161,6 +161,7 @@ export default function Desktop() {
 
   const handleProjectsMinimize = () => {
     setIsProjectsOpen(false);
+    setSelectedProject(null);
   };
 
   const handleCVMaximize = () => {
@@ -420,13 +421,9 @@ export default function Desktop() {
   //   }
   // };
 
-  const handleProjectClick = (project) => {
-    focusWindow('.project-detail-window');
+  const handleProjectClick = (project, browseOrder = rankedProjects) => {
+    setProjectBrowseOrder(browseOrder);
     setSelectedProject(project);
-    // Auto-maximize on mobile
-    if (window.innerWidth <= 768) {
-      setIsProjectDetailMaximized(true);
-    }
   };
 
   const handleJurassicPreviewPlay = () => {
@@ -440,17 +437,12 @@ export default function Desktop() {
     video.currentTime = 0;
   };
 
-  const handleProjectDetailClose = () => {
-    setSelectedProject(null);
-    setIsProjectDetailMaximized(false);
-  };
-
-  const handleProjectDetailMinimize = () => {
-    setSelectedProject(null);
-  };
-
-  const handleProjectDetailMaximize = () => {
-    setIsProjectDetailMaximized(!isProjectDetailMaximized);
+  const projectIndex = projectBrowseOrder.indexOf(selectedProject);
+  const projectNavigation = projectIndex < 0 ? undefined : {
+    previous: projectBrowseOrder[projectIndex - 1],
+    next: projectBrowseOrder[projectIndex + 1],
+    position: projectIndex + 1,
+    total: projectBrowseOrder.length,
   };
 
   // Debug: Log state changes - DISABLED
@@ -534,7 +526,10 @@ export default function Desktop() {
           <button
             type="button"
             className="desktop-icon"
-            onClick={() => handleProjectClick(jurassicAdProject)}
+            onClick={() => {
+              handleProjectsDoubleClick();
+              handleProjectClick(jurassicAdProject);
+            }}
             onMouseEnter={handleJurassicPreviewPlay}
             onMouseLeave={handleJurassicPreviewPause}
             onFocus={handleJurassicPreviewPlay}
@@ -704,6 +699,10 @@ export default function Desktop() {
           onMaximize={handleProjectsMaximize}
           isMaximized={isProjectsMaximized}
           onProjectClick={handleProjectClick}
+          project={selectedProject}
+          navigation={projectNavigation}
+          onBrowse={() => setSelectedProject(null)}
+          onNavigate={setSelectedProject}
           theme={theme}
         />
       )}
@@ -791,18 +790,6 @@ export default function Desktop() {
           theme={theme}
         />
       )} */}
-
-      {/* Project Detail Window */}
-      {selectedProject && (
-        <ProjectDetailWindow
-          project={selectedProject}
-          onClose={handleProjectDetailClose}
-          onMinimize={handleProjectDetailMinimize}
-          onMaximize={handleProjectDetailMaximize}
-          isMaximized={isProjectDetailMaximized}
-          theme={theme}
-        />
-      )}
 
       {/* Settings Popup */}
       {isSettingsOpen && (

@@ -24,6 +24,11 @@ The still images are downloaded originals, without AI edits or illustration chan
 
 ## Review of all 24 projects
 
+The table records the 18 November review. On 29 November, Codeline was removed from the collection and the following galleries were refreshed with live screenshots.
+
+- FAMA Film homepage, featured films and studio page. [FAMA Film](https://fama2027.vercel.app/)
+- Roxie title screen, destination picker, Rainwood Stop journal and Lantern Hills. [The Sound Adventures of Roxie](https://the-sound-adventures-of-roxy.vercel.app/)
+
 | Project | Review outcome |
 | --- | --- |
 | Pokémon 30 | Retained the five recently sourced game/campaign images and the separately themed header. |

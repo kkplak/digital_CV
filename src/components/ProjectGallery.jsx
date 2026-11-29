@@ -21,15 +21,17 @@ export function ProjectVideo({ src, caption, projectName, poster }) {
   if (!src) return null;
   return (
     <figure className="project-flow-video">
-      <video ref={video} src={src} poster={poster} preload="metadata" autoPlay loop muted={muted} playsInline aria-label={caption || `${projectName} video`} className="project-video" />
-      <button
-        type="button"
-        className={`project-video-toggle ${!muted ? 'is-unmuted' : ''}`}
-        aria-label={muted ? 'Unmute video' : 'Mute video'}
-        onClick={() => setMuted(m => !m)}
-      >
-        {muted ? <SoundOffIcon /> : <SoundOnIcon />}
-      </button>
+      <div className="project-video-frame">
+        <video ref={video} src={src} poster={poster} preload="metadata" autoPlay loop muted={muted} playsInline aria-label={caption || `${projectName} video`} className="project-video" />
+        <button
+          type="button"
+          className={`project-video-toggle ${!muted ? 'is-unmuted' : ''}`}
+          aria-label={muted ? 'Unmute video' : 'Mute video'}
+          onClick={() => setMuted(m => !m)}
+        >
+          {muted ? <SoundOffIcon /> : <SoundOnIcon />}
+        </button>
+      </div>
       {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );
@@ -43,7 +45,7 @@ function GalleryImage({ item, alt }) {
   const { x, y, width, height, sourceWidth } = item.crop;
   return (
     <span className="project-flow-crop" style={{
-      aspectRatio: `${width} / ${height}`,
+      '--crop-ratio': width / height,
       '--crop-image-width': `${sourceWidth / width * 100}%`,
       '--crop-image-left': `${-x / width * 100}%`,
       '--crop-image-top': `${-y / height * 100}%`,
@@ -56,8 +58,9 @@ function GalleryImage({ item, alt }) {
 // Images sit on their own row — never sharing a line with text.
 export function FlowingImages({ images, projectName, startIndex = 0 }) {
   if (!images.length) return null;
+  const portraits = images.length > 1 && images.every(item => item.isVertical);
   return (
-    <div className="project-flow-gallery">
+    <div className={`project-flow-gallery${portraits ? ' is-portrait-set' : ''}`}>
       {images.map((item, index) => (
         <figure key={`${item.url}-${index}`} className={`project-flow-figure${item.isVertical ? ' is-vertical' : ''}${item.crop ? ' has-crop' : ''}${item.isWide ? ' is-wide' : ''}`}>
           <GalleryImage item={item} alt={item.caption || `${projectName}, image ${startIndex + index + 1}`} />
