@@ -23,5 +23,5 @@ button.wallpaper-option{appearance:none;padding:0;font:inherit;color:inherit}
 @media(max-width:768px){.desktop .control-btn{width:12px;height:12px;padding:0;background-clip:border-box}.desktop .window-controls{gap:20px}.desktop .control-btn::after{inset:-10px}.desktop .control-btn:focus-visible{outline-offset:9px}.memory-toggle{width:28px;height:28px}}
 @media(prefers-reduced-motion:reduce){.desktop *,.desktop *::before,.desktop *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){.desktop-icon,.dock-item,.folder-item,.cvs-file-item,.control-btn{outline:1px solid ButtonText}.control-btn{forced-color-adjust:none}}
-.wallpaper-option:focus-visible .wallpaper-name,.wallpaper-option:focus-visible .theme-info{opacity:1}
+.wallpaper-option:focus-visible .theme-info{opacity:1}
 @media(forced-colors:active){.dock-item{mask:none!important;-webkit-mask:none!important;background:ButtonFace!important;color:ButtonText}.dock-item::after{content:attr(aria-label)!important;position:static!important;display:block;width:auto!important;height:auto!important;transform:none!important;background:none!important;font-size:11px}.icon-folder,.folder-icon,.cvs-file-icon{outline:1px solid ButtonText}}

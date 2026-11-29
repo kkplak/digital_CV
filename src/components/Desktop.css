@@ -27,10 +27,10 @@
   left: 0;
   right: 0;
   height: 28px;
-  background: rgba(255, 255, 255, 0.3);
+  background: var(--desktop-menu-background, rgba(255, 255, 255, 0.3));
   backdrop-filter: blur(40px) saturate(180%);
   -webkit-backdrop-filter: blur(40px) saturate(180%);
-  border-bottom: 0.5px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 0.5px solid var(--desktop-chrome-border, rgba(255, 255, 255, 0.2));
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -82,8 +82,8 @@
 }
 
 .desktop.dark .menu-bar {
-  background: rgba(30, 30, 35, 0.8);
-  border-bottom-color: rgba(0, 0, 0, 0.5);
+  background: var(--desktop-menu-background, rgba(30, 30, 35, 0.8));
+  border-bottom-color: var(--desktop-chrome-border, rgba(0, 0, 0, 0.5));
 }
 
 .menu-bar-left,
@@ -248,10 +248,9 @@
   transition: all 0.3s ease;
 }
 
-/* Festive theme folder colors */
-.desktop.festive-mode .icon-folder {
-  background: var(--holiday-folder) !important;
-  filter: brightness(1.1) saturate(1.2);
+.icon-folder,
+.dock-item.folder {
+  filter: var(--desktop-folder-filter, none);
 }
 
 .icon-folder::before {
@@ -264,27 +263,6 @@
   background: linear-gradient(135deg, rgba(94, 133, 197, 0.95) 0%, rgba(39, 85, 136, 0.95) 100%);
   border-radius: 4px 4px 0 0;
   transition: all 0.3s ease;
-}
-
-/* Festive theme folder tab */
-.desktop.festive-mode .icon-folder::before {
-  background: var(--holiday-folder) !important;
-  filter: brightness(0.9);
-}
-
-/* Override specific folder colors in festive mode */
-.desktop.festive-mode .icon-folder.projects,
-.desktop.festive-mode .icon-folder.others,
-.desktop.festive-mode .icon-folder.memories {
-  background: var(--holiday-folder) !important;
-  filter: brightness(1.1) saturate(1.2);
-}
-
-.desktop.festive-mode .icon-folder.projects::before,
-.desktop.festive-mode .icon-folder.others::before,
-.desktop.festive-mode .icon-folder.memories::before {
-  background: var(--holiday-folder) !important;
-  filter: brightness(0.9);
 }
 
 .icon-folder.projects {
@@ -321,23 +299,15 @@
 
 .icon-label {
   font-size: 12px;
-  color: var(--desktop-font-color, white);
+  color: white;
   text-align: center;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 1px 2px #000, 0 0 5px #000b;
   font-weight: 500;
   max-width: 100%;
   word-wrap: break-word;
 }
 
 .recommendations-icon .icon-label { max-width: none; white-space: nowrap; }
-
-.desktop.light .icon-label {
-  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
-}
-
-.desktop.dark .icon-label {
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
-}
 
 /* Dock */
 .dock-container {
@@ -355,10 +325,10 @@
 }
 
 .dock {
-  background: rgba(255, 255, 255, 0.25);
+  background: var(--desktop-dock-background, rgba(255, 255, 255, 0.25));
   backdrop-filter: blur(40px) saturate(180%);
   -webkit-backdrop-filter: blur(40px) saturate(180%);
-  border: 0.5px solid rgba(255, 255, 255, 0.3);
+  border: 0.5px solid var(--desktop-chrome-border, rgba(255, 255, 255, 0.3));
   border-radius: 16px;
   padding: 4px 8px;
   display: flex;
@@ -368,8 +338,8 @@
 }
 
 .desktop.dark .dock {
-  background: rgba(40, 40, 45, 0.6);
-  border-color: rgba(255, 255, 255, 0.1);
+  background: var(--desktop-dock-background, rgba(40, 40, 45, 0.6));
+  border-color: var(--desktop-chrome-border, rgba(255, 255, 255, 0.1));
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
 }
 
@@ -403,12 +373,6 @@
   transition: all 0.3s ease;
 }
 
-/* Festive theme dock folder colors */
-.desktop.festive-mode .dock-item.folder {
-  background: var(--holiday-folder) !important;
-  filter: brightness(1.1) saturate(1.2);
-}
-
 .dock-item.folder::before {
   content: '';
   position: absolute;
@@ -419,27 +383,6 @@
   background: linear-gradient(135deg, rgba(94, 133, 197, 0.95) 0%, rgba(39, 85, 136, 0.95) 100%);
   border-radius: 2px 2px 0 0;
   transition: all 0.3s ease;
-}
-
-/* Festive theme dock folder tab */
-.desktop.festive-mode .dock-item.folder::before {
-  background: var(--holiday-folder) !important;
-  filter: brightness(0.9);
-}
-
-/* Override specific dock folder colors in festive mode */
-.desktop.festive-mode .dock-item.folder.projects,
-.desktop.festive-mode .dock-item.folder.others,
-.desktop.festive-mode .dock-item.folder.memories {
-  background: var(--holiday-folder) !important;
-  filter: brightness(1.1) saturate(1.2);
-}
-
-.desktop.festive-mode .dock-item.folder.projects::before,
-.desktop.festive-mode .dock-item.folder.others::before,
-.desktop.festive-mode .dock-item.folder.memories::before {
-  background: var(--holiday-folder) !important;
-  filter: brightness(0.9);
 }
 
 .dock-item.folder.projects {

@@ -207,20 +207,27 @@
   cursor: pointer;
   position: relative;
   overflow: hidden;
-  border: 2px solid transparent;
+  border: 0;
   transition: all 0.2s;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
 .wallpaper-option:hover {
   transform: scale(1.05);
-  border-color: rgba(255, 255, 255, 0.8);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 0 0 1px #fffc, 0 4px 16px #0004;
 }
 
 .wallpaper-option.selected {
-  border-color: rgba(0, 122, 255, 0.8);
-  box-shadow: 0 4px 16px rgba(0, 122, 255, 0.3);
+  box-shadow:
+    0 0 0 2px var(--theme-accent, #007aff),
+    0 4px 16px color-mix(in srgb, var(--theme-accent, #007aff) 30%, transparent);
+}
+
+@media (forced-colors: active) {
+  .wallpaper-option.selected {
+    outline: 2px solid Highlight;
+    outline-offset: 1px;
+  }
 }
 
 .wallpaper-name {
@@ -229,15 +236,13 @@
   left: 0;
   right: 0;
   padding: 6px;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.64);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: white;
   font-size: 10px;
   font-weight: 500;
   text-align: center;
-  opacity: 0;
-  transition: opacity 0.2s;
 }
 
 .theme-info {
@@ -254,7 +259,6 @@
   transition: opacity 0.2s;
 }
 
-.wallpaper-option:hover .wallpaper-name,
 .wallpaper-option:hover .theme-info {
   opacity: 1;
 }

@@ -1,5 +1,6 @@
 import useWindowAccessibility from '../hooks/useWindowAccessibility';
 import { useState, useRef } from 'react';
+import { themes } from '../data/themes';
 import './SettingsPopup.css';
 // import { holidays } from '../data/holidays'; // Festive themes functionality disabled
 
@@ -17,69 +18,6 @@ export default function SettingsPopup({
   const windowRef = useRef(null);
   const { windowProps, titleProps } = useWindowAccessibility({ windowRef, onClose, setPosition });
   
-
-  const themes = [
-    { 
-      id: 1, 
-      name: 'Earth', 
-      wallpaper: 'url(https://images.unsplash.com/photo-1661705969607-cde73828023d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZWFydGglMjB3YWxscGFwZXJ8ZW58MHx8MHx8fDA%3D) center/cover no-repeat',
-      fontColor: '#ffffff',
-      windowAppearance: 'dark',
-      // colors: {
-      //   navbar: 'rgba(0, 0, 0, 0.18)',
-      //   navbarBorder: 'rgba(3, 3, 3, 0.3)',
-      //   folder: '#86a279ff',
-      //   dock: 'rgba(49, 38, 177, 0.25)'
-      // }
-    },
-    { 
-      id: 2, 
-      name: 'Forest', 
-      wallpaper: 'url(https://wallpapercave.com/wp/ROBntMb.jpg) center/cover no-repeat',
-      fontColor: '#ffffff',
-      windowAppearance: 'dark'
-    },
-    { 
-      id: 3, 
-      name: 'Back to the Future', 
-      wallpaper: 'url(https://www.pixelstalk.net/wp-content/uploads/2016/07/Back-To-The-Future-Backgrounds-For-Desktop.jpg) center/cover no-repeat',
-      fontColor: '#ffffffff',
-      windowAppearance: 'dark',
-      colors: {
-        navbar: 'rgba(61, 61, 61, 1)',
-        navbarBorder: 'rgba(255, 255, 255, 1)',
-        folder: '#4d4d4dff',
-        dock: 'rgba(43, 43, 43, 0.36)'
-      }
-    },
-    { 
-      id: 4, 
-      name: 'Snow', 
-      wallpaper: 'url(https://4kwallpapers.com/images/walls/thumbs_3t/25387.jpg)  center/cover no-repeat',
-      fontColor: '#ffffff',
-      windowAppearance: 'light',
-           colors: {
-        navbar: 'rgba(43, 87, 134, 0.11)',
-        navbarBorder: 'rgba(255, 255, 255, 0)',
-        folder: 'rgb(198, 198, 198)',
-        dock: 'rgba(43, 43, 43, 0.36)'
-      }
-    },
-    { 
-      id: 5, 
-      name: 'Night', 
-      wallpaper: 'linear-gradient(135deg, #2c3e50 0%, #000000 100%)  center/cover no-repeat',
-      fontColor: '#ffffff',
-      windowAppearance: 'dark'
-    },
-    { 
-      id: 6, 
-      name: 'Skittles', 
-      wallpaper: 'url(https://wallpapercave.com/wp/wp11455987.png)  center/cover no-repeat',
-      fontColor: '#ffffff',
-      windowAppearance: 'dark'
-    }
-  ];
 
   const handleMouseDown = (e) => {
     if (e.target.closest('.window-controls')) return;
@@ -214,14 +152,14 @@ export default function SettingsPopup({
               <button type="button"
                 key={theme.id}
                 className={`wallpaper-option ${currentTheme?.id === theme.id ? 'selected' : ''}`}
-                style={{ background: theme.wallpaper }}
+                style={{ background: theme.preview, '--theme-accent': theme.colors?.accent }}
                 onClick={() => onThemeChange(theme)}
                 title={`${theme.name} (${theme.windowAppearance} windows)`}
                 aria-label={theme.name}
                 aria-pressed={currentTheme?.id === theme.id}
               >
                 <span className="wallpaper-name">{theme.name}</span>
-                <span className="theme-info">{theme.windowAppearance === 'light' ? '☀️' : '🌙'}</span>
+                <span className="theme-info" aria-hidden="true">{theme.windowAppearance === 'light' ? '☀️' : '🌙'}</span>
               </button>
             ))}
           </div>

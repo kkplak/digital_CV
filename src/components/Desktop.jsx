@@ -16,6 +16,7 @@ import TestimonialsWindow from './TestimonialsWindow';
 // import ChallengeDetailWindow from './ChallengeDetailWindow';
 import OthersWindow from './OthersWindow';
 import projects, { rankedProjects } from '../data/projects';
+import { defaultTheme } from '../data/themes';
 import { jamesRecommendation, callumRecommendation, gtRecommendation } from '../data/testimonials';
 // import { getTodayHoliday } from '../data/holidays'; // Festive themes functionality disabled
 
@@ -54,14 +55,7 @@ export default function Desktop() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [projectBrowseOrder, setProjectBrowseOrder] = useState(rankedProjects);
   const jurassicVideoRef = useRef(null);
-  const [theme, setTheme] = useState({
-    id: 1,
-    name: 'Earth Day',
-    wallpaper: 'url(https://images.unsplash.com/photo-1661705969607-cde73828023d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZWFydGglMjB3YWxscGFwZXJ8ZW58MHx8MHx8fDA%3D) center/cover no-repeat',
-    fontColor: '#ffffff',
-    windowAppearance: 'dark',
-
-  });
+  const [theme, setTheme] = useState(defaultTheme);
   // const [festiveThemesEnabled, setFestiveThemesEnabled] = useState(true);
   // const [currentHoliday, setCurrentHoliday] = useState(null);
   // const [previewHoliday, setPreviewHoliday] = useState(null);
@@ -445,27 +439,17 @@ export default function Desktop() {
     total: projectBrowseOrder.length,
   };
 
-  // Debug: Log state changes - DISABLED
-  // const activeColors = (festiveThemesEnabled && currentHoliday?.colors) || theme.colors || null;
-  const activeColors = theme.colors || null;
-  
-  // console.log('Desktop State:', {
-  //   festiveThemesEnabled,
-  //   currentHoliday: currentHoliday?.name,
-  //   previewHoliday: previewHoliday?.name,
-  //   hasFestiveClass: (festiveThemesEnabled && currentHoliday) || Boolean(theme.colors)
-  // });
+  const colors = theme.colors;
 
   return (
     <div 
       role="main"
-      className={`desktop ${theme.windowAppearance} ${theme.colors ? 'festive-mode' : ''}`}
+      className={`desktop ${theme.windowAppearance}`}
       style={{
-        '--holiday-navbar': activeColors?.navbar || 'rgba(255, 255, 255, 0.3)',
-        '--holiday-navbar-border': activeColors?.navbarBorder || 'rgba(255, 255, 255, 0.2)',
-        '--holiday-folder': activeColors?.folder || '#667eea',
-        '--holiday-dock': activeColors?.dock || 'rgba(255, 255, 255, 0.1)',
-        '--desktop-font-color': theme.fontColor
+        '--desktop-menu-background': colors?.navbar,
+        '--desktop-dock-background': colors?.dock,
+        '--desktop-chrome-border': colors?.border,
+        '--desktop-folder-filter': colors?.folders,
       }}
     >
       <p id="window-keyboard-help" className="a11y-only">Escape closes the window. On a desktop, focus the title and use arrow keys to move it; Home returns it on screen.</p>
@@ -482,12 +466,7 @@ export default function Desktop() {
       )} */}
 
       {/* Menu Bar */}
-      <div className="menu-bar" style={
-        activeColors ? {
-          background: activeColors.navbar,
-          borderBottomColor: activeColors.navbarBorder
-        } : {}
-      }> {/* Festive mode colors disabled in favor of normal theme colors */}
+      <div className="menu-bar">
         <div className="menu-bar-left" aria-hidden="true">
           <div className="apple-logo"></div>
           <div className="menu-item">Archive</div>
@@ -560,10 +539,6 @@ export default function Desktop() {
         >
           <span 
             className="icon-folder"
-            style={activeColors ? {
-              background: activeColors.folder,
-              filter: 'brightness(1.1) saturate(1.2)'
-            } : {}}
           ></span>
           <span 
             className="icon-label"
@@ -572,10 +547,6 @@ export default function Desktop() {
         <button type="button" className="desktop-icon recommendations-icon" onClick={handleRecommendationsOpen}>
           <span
             className="icon-folder recommendations"
-            style={activeColors ? {
-              background: activeColors.folder,
-              filter: 'brightness(1.1) saturate(1.2)'
-            } : {}}
           />
           <span className="icon-label">References</span>
         </button>
@@ -585,10 +556,6 @@ export default function Desktop() {
         >
           <span 
             className="icon-folder projects"
-            style={activeColors ? {
-              background: activeColors.folder,
-              filter: 'brightness(1.1) saturate(1.2)'
-            } : {}}
           ></span>
           <span 
             className="icon-label"
@@ -600,10 +567,6 @@ export default function Desktop() {
         >
           <span 
             className="icon-folder others"
-            style={activeColors ? {
-              background: activeColors.folder,
-              filter: 'brightness(1.1) saturate(1.2)'
-            } : {}}
           ></span>
           <span 
             className="icon-label"
@@ -807,16 +770,7 @@ export default function Desktop() {
 
       {/* Dock */}
       <div className="dock-container" role="navigation" aria-label="Dock">
-        <div 
-          className="dock"
-          style={
-            activeColors ? {
-              background: activeColors.dock,
-              backdropFilter: 'blur(30px) saturate(180%)',
-              borderColor: activeColors.navbarBorder
-            } : {}
-          }
-        >
+        <div className="dock">
           <button type="button" 
             className="dock-item finder" aria-label="Settings" title="Settings"
             onClick={handleArchiveClick}
@@ -831,37 +785,21 @@ export default function Desktop() {
             className={`dock-item folder ${!isCVsOpen ? 'minimized' : ''}`}
             onClick={handleCVsRestore}
             aria-label="CV" title="CV's"
-            style={activeColors ? {
-              background: activeColors.folder,
-              filter: 'brightness(1.1) saturate(1.2)'
-            } : {}}
           ></button>
           <button type="button"
             className={`dock-item folder recommendations ${!isRecommendationsOpen ? 'minimized' : ''}`}
             onClick={handleRecommendationsOpen}
             aria-label="References" title="References"
-            style={activeColors ? {
-              background: activeColors.folder,
-              filter: 'brightness(1.1) saturate(1.2)'
-            } : {}}
           />
           <button type="button" 
             className={`dock-item folder projects ${!isProjectsOpen ? 'minimized' : ''}`}
             onClick={handleProjectsRestore}
             aria-label="Projects" title="Projects"
-            style={activeColors ? {
-              background: activeColors.folder,
-              filter: 'brightness(1.1) saturate(1.2)'
-            } : {}}
           ></button>
           <button type="button" 
             className={`dock-item folder others ${!isOthersOpen ? 'minimized' : ''}`}
             onClick={handleOthersRestore}
             aria-label="Others" title="Others"
-            style={activeColors ? {
-              background: activeColors.folder,
-              filter: 'brightness(1.1) saturate(1.2)'
-            } : {}}
           ></button>
         </div>
       </div>
