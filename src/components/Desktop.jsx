@@ -16,7 +16,7 @@ import TestimonialsWindow from './TestimonialsWindow';
 // import ChallengeDetailWindow from './ChallengeDetailWindow';
 import OthersWindow from './OthersWindow';
 import projects, { rankedProjects } from '../data/projects';
-import { jamesRecommendation, callumRecommendation } from '../data/testimonials';
+import { jamesRecommendation, callumRecommendation, gtRecommendation } from '../data/testimonials';
 // import { getTodayHoliday } from '../data/holidays'; // Festive themes functionality disabled
 
 const jurassicAdProject = projects.find(project => project.name === 'Jurassic World: Chaos Theory');
@@ -650,6 +650,7 @@ export default function Desktop() {
           items={[
             { name: 'James Gambrell.pdf', type: 'pdf', highlight: jamesRecommendation.highlight, onOpen: () => handleRecommendationOpen(jamesRecommendation) },
             { name: 'Callum King.pdf', type: 'pdf', highlight: callumRecommendation.highlight, onOpen: () => handleRecommendationOpen(callumRecommendation) },
+            { name: gtRecommendation.pdfFileName, type: 'pdf', onOpen: () => handleRecommendationOpen(gtRecommendation) },
             { name: 'Testimonials', type: 'folder', onOpen: handleTestimonialsClick },
           ]}
           theme={theme}
@@ -759,6 +760,7 @@ export default function Desktop() {
           url={selectedRecommendation.pdfUrl}
           fileName={selectedRecommendation.pdfFileName}
           pages={selectedRecommendation.pdfPages}
+          documentLabel={selectedRecommendation.pdfLabel}
           onClose={handleRecommendationClose}
           onMinimize={handleRecommendationClose}
           onMaximize={() => setIsRecommendationMaximized(!isRecommendationMaximized)}

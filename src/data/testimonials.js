@@ -42,6 +42,18 @@ export const callumRecommendation = {
   pdfPages: recommendationPages.callum,
 };
 
+export const gtRecommendation = {
+  id: 13,
+  name: "Anastasiia Piatkova",
+  title: "People Partner",
+  company: "GT",
+  date: "November 26, 2026",
+  pdfUrl: "/recommendations/GT_Reference_Letter.pdf",
+  pdfFileName: "GT Reference Letter.pdf",
+  pdfLabel: "First-page excerpt",
+  pdfPages: recommendationPages.gt,
+};
+
 export const testimonials = [
   {
     id: 12,

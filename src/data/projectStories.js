@@ -54,7 +54,7 @@ export const projectStories = {
   },
   'Folio PDF Editor': {
     layout: 'report',
-    lead: 'Folio started with a conversation with a friend who works in insurance. Every client meeting meant typing the same information into PDFs again, then checking that related fields matched. I built a PDF workspace around a simple goal: enter a detail once, and let the document do the repetitive work.',
+    lead: 'I built Folio for a friend who works in insurance. He uses it in every client meeting to fill out PDFs, entering repeated information once so he can focus on the client.',
     sections: [{
       heading: 'A real workflow, a clear product problem',
       paragraphs: [

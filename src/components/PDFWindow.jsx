@@ -3,7 +3,7 @@ import useWindowAccessibility from '../hooks/useWindowAccessibility';
 import './CVNewWindow.css';
 import './PDFWindow.css';
 
-export default function PDFWindow({ url, fileName, pages, onClose, onMinimize, onMaximize, isMaximized, theme }) {
+export default function PDFWindow({ url, fileName, pages, documentLabel = 'Original PDF', onClose, onMinimize, onMaximize, isMaximized, theme }) {
   const [position, setPosition] = useState({ x: 80, y: 60 });
   const [dragOffset, setDragOffset] = useState(null);
   const windowRef = useRef(null);
@@ -41,7 +41,7 @@ export default function PDFWindow({ url, fileName, pages, onClose, onMinimize, o
           <div className="window-controls-spacer" />
         </div>
         <nav className="pdf-window-toolbar" aria-label="PDF actions">
-          <span>Original PDF</span>
+          <span>{documentLabel}</span>
           <div className="pdf-window-actions">
             <a href={url} target="_blank" rel="noopener noreferrer">Open PDF<span className="a11y-only"> (opens in a new tab)</span></a>
             <a href={url} download={fileName}>Download PDF</a>
