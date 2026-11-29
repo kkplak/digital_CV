@@ -29,6 +29,10 @@
   font-size: 28px;
 }
 
+.project-card-preview[data-layout="contain"] > .project-cover-art {
+  object-fit: contain;
+}
+
 .project-card-preview[data-layout="portrait"] > .project-cover-art {
   width: auto;
   max-width: 100%;

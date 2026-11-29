@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 
 export function ProjectImage({ src, alt = '', className = '', loading = 'lazy', fallback = 'Image unavailable' }) {
   const [failed, setFailed] = useState(false);
@@ -14,23 +14,21 @@ function SoundOffIcon() {
   return <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M4 9v6h4l5 5V4L8 9zm10.73 3 2.54 2.54-1.06 1.06L14.67 13l-2.54 2.54-1.06-1.06L13.61 12l-2.54-2.54 1.06-1.06L14.67 11l2.54-2.54 1.06 1.06z" /></svg>;
 }
 
-// Autoplays muted (like the memory clips) but lets the user opt into sound.
-export function ProjectVideo({ src, caption, projectName, poster }) {
-  const video = useRef(null);
+export function ProjectVideo({ src, caption, projectName, poster, controls = false }) {
   const [muted, setMuted] = useState(true);
   if (!src) return null;
   return (
     <figure className="project-flow-video">
       <div className="project-video-frame">
-        <video ref={video} src={src} poster={poster} preload="metadata" autoPlay loop muted={muted} playsInline aria-label={caption || `${projectName} video`} className="project-video" />
-        <button
+        <video src={src} poster={poster} preload="metadata" controls={controls} autoPlay={!controls} loop={!controls} muted={!controls && muted} playsInline aria-label={caption || `${projectName} video`} className="project-video" />
+        {!controls && <button
           type="button"
           className={`project-video-toggle ${!muted ? 'is-unmuted' : ''}`}
           aria-label={muted ? 'Unmute video' : 'Mute video'}
           onClick={() => setMuted(m => !m)}
         >
           {muted ? <SoundOffIcon /> : <SoundOnIcon />}
-        </button>
+        </button>}
       </div>
       {caption && <figcaption>{caption}</figcaption>}
     </figure>

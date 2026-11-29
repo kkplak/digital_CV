@@ -1,10 +1,70 @@
 // Editorial copy grounded in each project's existing details, role and focus areas.
 // Use names as keys: the original project data contains duplicate numeric IDs.
 export const projectStories = {
+  'AI Asset Generation': {
+    layout: 'feature',
+    openingImageCount: 0,
+    lead: 'I explored a business idea for reliving memories through short, AI-generated stories. This study follows two recurring characters, Person A and Person B, through a first meeting on a snowy street and a second scene at a train platform.',
+    sections: [{
+      heading: 'Scene previews',
+      paragraphs: [],
+      videos: [{
+        url: '/project-assets/ai-asset-generation/first-meeting-preview.mp4',
+        poster: '/project-assets/ai-asset-generation/first-meeting-poster.webp',
+        caption: 'First meeting on the winter street · 5-second excerpt',
+      }, {
+        url: '/project-assets/ai-asset-generation/train-scene-preview.mp4',
+        poster: '/project-assets/ai-asset-generation/train-scene-poster.webp',
+        caption: 'Person A and Person B at the train platform · 5-second excerpt',
+      }],
+    }, {
+      heading: 'Character references',
+      paragraphs: [
+        'The two figures have distinct silhouettes. Person A wears a black puffer jacket, while Person B wears a long charcoal coat and scarf. These choices help tell the characters apart as their poses and camera angles change.',
+      ],
+      images: [{
+        url: '/project-assets/ai-asset-generation/person-a.webp',
+        caption: 'Person A · full-body character reference',
+        isVertical: true,
+      }, {
+        url: '/project-assets/ai-asset-generation/person-b.webp',
+        caption: 'Person B · full-body character reference',
+        isVertical: true,
+      }],
+    }, {
+      heading: 'From stills to scenes',
+      paragraphs: [
+        'I used ChatGPT and GPT image generation to develop character and setting references, then explored different Higgsfield video models for the interactions. I looked at whether faces, clothing and silhouettes stayed recognisable as the characters moved from the street scene to the train platform.',
+      ],
+      images: [{
+        url: '/project-assets/ai-asset-generation/person-b-turnaround.webp',
+        caption: 'Person B · turnaround with full-body angles and facial close-ups',
+      }],
+    }, {
+      heading: 'Location reference',
+      paragraphs: [
+        'The winter street study set the look for the first meeting, with blue evening light, snow and warm shop windows.',
+      ],
+    }],
+  },
   'Personal Logo': {
     layout: 'identity',
+    openingSectionCount: 1,
+    openingImageCount: 0,
     lead: 'I designed these logos for my sole proprietorship, registered as kkplak development in Poland (2023–2024) and later as Codeline in Switzerland (2024–2026).',
     sections: [{
+      heading: 'The two marks',
+      paragraphs: [
+        'For kkplak development, I drew the second K as a less-than sign (<), bringing the shape of a code bracket into the monogram. For Codeline, I extended the lower stroke of the C to echo the line in the name.',
+      ],
+      images: [{
+        url: '/project-assets/personal-logo/monogram-construction.svg',
+        caption: 'Reconstructed monogram study. The violet shape highlights the second K.',
+      }, {
+        url: '/project-assets/personal-logo/codeline-construction.svg',
+        caption: 'Reconstructed Codeline study. The violet area highlights the extended lower stroke.',
+      }],
+    }, {
       heading: 'Research and inspiration',
       layout: 'reference',
       paragraphs: [
@@ -17,18 +77,6 @@ export const projectStories = {
         sourceLabel: 'Logo Design Love · Aphex Twin',
         sourceUrl: 'https://www.logodesignlove.com/aphex-twin',
         isVertical: true,
-      }],
-    }, {
-      heading: 'The two marks',
-      paragraphs: [
-        'For kkplak development, I drew the second K as a less-than sign (<), bringing the shape of a code bracket into the monogram. For Codeline, I extended the lower stroke of the C to echo the line in the name.',
-      ],
-      images: [{
-        url: '/project-assets/personal-logo/monogram-construction.svg',
-        caption: 'Reconstructed monogram study. The violet shape highlights the second K.',
-      }, {
-        url: '/project-assets/personal-logo/codeline-construction.svg',
-        caption: 'Reconstructed Codeline study. The violet area highlights the extended lower stroke.',
       }],
     }, {
       heading: 'Light and dark studies',

@@ -1364,7 +1364,7 @@ export const projects = [
   {
     id: 24,
     name: "Personal Logo",
-    cardCover: { layout: "portrait", base: "#fff", glow: "#fff" },
+    cardCover: { useIcon: true, layout: "portrait", base: "#fff", glow: "#fff" },
     iconImage: "/project-assets/personal-logo/mark.svg",
     description: "Logo design for kkplak development and Codeline, with light and dark studies of both marks.",
     projectType: "Logo Design",
@@ -1375,10 +1375,6 @@ export const projects = [
     focusAreas: ["Visual Research", "Logo Design", "Visual Identity", "Layout Design"],
     techStack: ["Figma", "Adobe InDesign"],
     images: [
-      {
-        url: "/project-assets/personal-logo/mark.svg",
-        caption: "The standalone Codeline mark.",
-      },
       {
         url: "/project-assets/personal-logo/study-03.svg",
         caption: "Monogram study on a light background.",
@@ -1404,6 +1400,36 @@ export const projects = [
         crop: { x: 135, y: 110, width: 320, height: 400, sourceWidth: 595 },
       },
     ],
+  },
+  {
+    id: 25,
+    name: "AI Asset Generation",
+    portfolioRank: 22,
+    cardCover: {
+      image: { url: "/project-assets/ai-asset-generation/person-b-turnaround.webp" },
+      layout: "contain",
+      base: "#9f9698",
+      glow: "#a2989c",
+    },
+    iconImage: "/project-assets/ai-asset-generation/train-scene-poster.webp",
+    windowTheme: {
+      accent: "#80532d",
+      accentDark: "#ecc198",
+      position: "center 42%",
+      credit: "AI-generated location study created for this project.",
+    },
+    description: "Higgsfield research for a business idea about reliving memories through short, AI-generated stories.",
+    projectType: "Generative Media Research",
+    category: "personal",
+    portfolioCategories: ["design", "ai"],
+    date: "2026",
+    role: "Creative Direction & AI Research",
+    focusAreas: ["Character Design", "Visual Continuity", "Scene Direction", "Video Model Evaluation"],
+    techStack: ["GPT Image Generation", "Higgsfield (multiple models)", "ChatGPT"],
+    images: [{
+      url: "/project-assets/ai-asset-generation/winter-corner.webp",
+      caption: "Generated location reference for the first meeting on a snowy street.",
+    }],
   },
 ];
 

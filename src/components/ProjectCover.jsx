@@ -20,7 +20,8 @@ function CoverArtwork({ image, crop, fallback }) {
 
 export default function ProjectCover({ project }) {
   const cover = project.cardCover;
-  const image = project.images?.[cover?.imageIndex ?? 0];
+  const image = cover?.image ??
+    (cover?.useIcon ? { url: project.iconImage } : project.images?.[cover?.imageIndex ?? 0]);
   const artwork = (
     <CoverArtwork
       image={image}
