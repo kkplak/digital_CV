@@ -20,7 +20,7 @@ export function ProjectVideo({ src, caption, projectName, poster, controls = fal
   return (
     <figure className="project-flow-video">
       <div className="project-video-frame">
-        <video src={src} poster={poster} preload="metadata" controls={controls} autoPlay={!controls} loop={!controls} muted={!controls && muted} playsInline aria-label={caption || `${projectName} video`} className="project-video" />
+        <video src={src} poster={poster} preload={controls && poster ? 'none' : 'metadata'} controls={controls} autoPlay={!controls} loop={!controls} muted={!controls && muted} playsInline aria-label={caption || `${projectName} video`} className="project-video" />
         {!controls && <button
           type="button"
           className={`project-video-toggle ${!muted ? 'is-unmuted' : ''}`}

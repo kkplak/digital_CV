@@ -421,12 +421,16 @@ export default function Desktop() {
   };
 
   const handleJurassicPreviewPlay = () => {
-    jurassicVideoRef.current?.play().catch(() => {});
+    const video = jurassicVideoRef.current;
+    const source = jurassicAdProject?.video?.url;
+    if (!video || !source) return;
+    if (!video.hasAttribute('src')) video.src = source;
+    video.play().catch(() => {});
   };
 
   const handleJurassicPreviewPause = () => {
     const video = jurassicVideoRef.current;
-    if (!video) return;
+    if (!video?.hasAttribute('src')) return;
     video.pause();
     video.currentTime = 0;
   };
@@ -509,19 +513,23 @@ export default function Desktop() {
               handleProjectsDoubleClick();
               handleProjectClick(jurassicAdProject);
             }}
-            onMouseEnter={handleJurassicPreviewPlay}
-            onMouseLeave={handleJurassicPreviewPause}
-            onFocus={handleJurassicPreviewPlay}
+            onPointerEnter={event => {
+              if (event.pointerType === 'mouse') handleJurassicPreviewPlay();
+            }}
+            onPointerLeave={handleJurassicPreviewPause}
+            onFocus={event => {
+              if (event.currentTarget.matches(':focus-visible')) handleJurassicPreviewPlay();
+            }}
             onBlur={handleJurassicPreviewPause}
           >
             <span className="icon-video-preview">
               <video
                 ref={jurassicVideoRef}
-                src={jurassicAdProject.video?.url}
+                poster="/project-assets/jurassic-desktop-preview.jpg"
                 loop
                 muted
                 playsInline
-                preload="metadata"
+                preload="none"
                 aria-hidden="true"
                 className="icon-video"
               />

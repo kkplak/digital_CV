@@ -74,14 +74,14 @@ export default function MemoriesWindow({ onClose, onMinimize, onMaximize, isMaxi
           <div className="memories-grid">
             {memories.map((media) => (
               <div
-                key={media.id}
+                key={media.url}
                 className={`memory-item ${media.orientation} ${media.mobileOnly ? 'mobile-only' : ''}`}
               >
                 <div className="memory-content">
                   {media.type === 'video' ? (
                     <MemoryVideo media={media} />
                   ) : (
-                    <img src={media.url} alt={media.caption} className="memory-image" />
+                    <img src={media.url} alt={media.caption} className="memory-image" loading="lazy" decoding="async" />
                   )}
                   <div className="memory-overlay">
                     <div className="memory-caption">{media.caption}</div>

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 function PlayIcon() {
   return <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>;
@@ -9,7 +9,52 @@ function PauseIcon() {
 }
 
 export default function MemoryVideo({ media }) {
-  const video = useRef(null);
-  const [paused, setPaused] = useState(false);
-  return <><video ref={video} src={media.url} autoPlay loop muted playsInline className="memory-video" aria-label={media.caption} onPause={() => setPaused(true)} onPlay={() => setPaused(false)} /><button type="button" className={`memory-toggle ${paused ? 'is-paused' : ''}`} aria-label={`${paused ? 'Play' : 'Pause'} video: ${media.caption}`} onClick={() => { if (video.current.paused) video.current.play().catch(() => setPaused(true)); else video.current.pause(); }}>{paused ? <PlayIcon /> : <PauseIcon />}</button></>;
+  const videoRef = useRef(null);
+  const [paused, setPaused] = useState(true);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      if (!video.hasAttribute('src')) video.src = media.url;
+      observer.disconnect();
+    });
+
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [media.url]);
+
+  const togglePlayback = () => {
+    const video = videoRef.current;
+    if (video.paused) {
+      if (!video.hasAttribute('src')) video.src = media.url;
+      video.play().catch(() => setPaused(true));
+    } else {
+      video.pause();
+    }
+  };
+
+  return (
+    <>
+      <video
+        ref={videoRef}
+        autoPlay
+        loop
+        muted
+        playsInline
+        className="memory-video"
+        aria-label={media.caption}
+        onPause={() => setPaused(true)}
+        onPlay={() => setPaused(false)}
+      />
+      <button
+        type="button"
+        className={`memory-toggle ${paused ? 'is-paused' : ''}`}
+        aria-label={`${paused ? 'Play' : 'Pause'} video: ${media.caption}`}
+        onClick={togglePlayback}
+      >
+        {paused ? <PlayIcon /> : <PauseIcon />}
+      </button>
+    </>
+  );
 }
