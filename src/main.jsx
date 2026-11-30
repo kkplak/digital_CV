@@ -4,6 +4,7 @@ import './index.css'
 import Desktop from './components/Desktop'
 import './components/Accessibility.css'
 import memories from './data/memories'
+import { Analytics } from '@vercel/analytics/react'
 
 // Preload all memories media on page load
 memories.forEach((media) => {
@@ -20,5 +21,6 @@ memories.forEach((media) => {
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <Desktop />
+    <Analytics />
   </StrictMode>,
 )
