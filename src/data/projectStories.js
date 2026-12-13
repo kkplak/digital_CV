@@ -100,31 +100,25 @@ export const projectStories = {
       paragraphs: ["The U.S. Happy Meal campaign launched on 10 November 2026. The browser game is listed on IGDB as Pokémon Happy Meal Digital Experience, and launch coverage describes the digital search activity reached through the QR code on the packaging."],
     }],
   },
-  'Folio PDF Editor': {
+  Beform: {
     layout: 'report',
-    lead: 'I built Folio for a friend who works in insurance. He uses it in every client meeting to fill out PDFs, entering repeated information once so he can focus on the client.',
+    lead: 'I built Beform for a friend who works in insurance and uses it in every client meeting to fill out paperwork. It began as a PDF editor with linked fields and grew into a workspace for preparing a whole set of meeting documents from one intake.',
     sections: [{
-      heading: 'A real workflow, a clear product problem',
+      heading: 'One intake for the client meeting',
       paragraphs: [
-        'My friend described two frustrations: useful form features required paid software, and even those tools did not give him the flexibility he wanted. Repeating a name or address was only part of the problem. A choice in one field should also be able to determine what appears somewhere else.',
-        'That conversation shaped the product brief: make existing PDFs reusable, connect information that belongs together and let the person preparing a template define the logic for their own workflow.',
+        'The Polish-language Spotkanie screen shows the inputs for the documents selected for that meeting. Details entered once can fill a cancellation letter, application protocol, broker mandate or Helsana authorisation. A local Swiss postcode lookup helps fill in the address.',
+        'The adviser can review the completed PDFs before saving them individually or together as a ZIP. Dates, document selection and export sit in the same workflow so there is less to switch between during a meeting.',
       ],
     }, {
-      heading: 'One input, every location',
+      heading: 'A PDF editor for other workflows',
       paragraphs: [
-        'I built the experience around templates and shared variables. Multiple field locations can use the same variable, so entering a client name or address once fills every connected location across the document. The sample template makes this visible by linking each of those inputs to four places.',
-        'I separated editing a template from filling a client document. The setup work happens in Edit template; Fill document presents the inputs for the current meeting, with a PDF preview alongside them. The completed document can then be exported as a PDF.',
+        'I kept the original editor as a separate workspace. The simple mode can fill existing PDFs, add text, checkbox or date fields and save layouts as reusable templates.',
+        'The advanced mode connects one input to multiple locations across pages or documents. Its visual rules can set values, update checkboxes and control which fields are visible or required. In the sample template, selecting a salutation sets the German greeting and updates the related English and Polish fields.',
       ],
     }, {
-      heading: 'Making the document respond',
+      heading: 'Processing documents in the browser',
       paragraphs: [
-        'The key product decision was to go beyond copying values. Smart rules let users define conditions and the actions they trigger through a visual editor. For example, selecting “Frau” in the sample automatically sets the greeting to “Sehr geehrte Frau”, fills the corresponding English and Polish values and updates the related checkboxes.',
-        'The rules can also show or hide fields and change whether an input is required. This turns a fixed form into a configurable workflow, with the relationships defined once in the template instead of managed manually during each meeting.',
-      ],
-    }, {
-      heading: 'Built around the client meeting',
-      paragraphs: [
-        'Folio brings template setup, linked inputs, conditional logic, preview and export into one local browser workspace, with no account needed. The aim is to reduce repetitive administration and help keep related information consistent, leaving more attention for the client conversation. The project shows how I turn a specific user frustration into product requirements, interaction design and a working application.',
+        'Beform processes and exports documents in the browser without an account. Saved templates stay in that browser, and client details entered during a meeting stay in the current session. After the production app has cached its files, the meeting workflow and PDF export can run offline.',
       ],
     }],
   },

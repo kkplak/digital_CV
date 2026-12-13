@@ -117,45 +117,51 @@ export const projects = [
   },
   {
     id: 22,
-    name: "Folio PDF Editor",
+    name: "Beform",
     portfolioRank: 4,
     icon: "📄",
-    iconImage: "/folio-logo.svg",
+    iconImage: "/beform-logo.svg",
     description:
-      "Built for a friend in insurance: a PDF workspace that replaces repeated typing with linked fields, reusable templates and configurable rules.",
+      "A local PDF workspace that turns one client intake into a set of completed insurance documents and supports reusable templates for other workflows.",
     projectType: "Document Workflow Application",
     category: "personal",
     portfolioCategories: ["engineering", "design", "ai"],
     date: "2026",
     role: "Product Design & Engineering",
     details:
-      "Created Folio after a friend working in insurance described the repetitive paperwork involved in every client meeting. Turned that frustration into a browser-based PDF workspace with reusable templates, linked variables and configurable conditional rules. A client name or address can be entered once and reused across pages, while one selection can update related greetings, values and checkboxes. Designed separate template-editing, document-filling and preview modes, with PDF export and a local workspace that requires no account.",
+      "I built Beform for a friend in insurance who uses it during client meetings. What began as a PDF editor with linked fields grew into a dedicated meeting screen that fills multiple insurance forms from one intake. The general PDF editor supports reusable templates, shared variables and conditional rules. Document processing takes place in the browser.",
     focusAreas: [
-      "Product Discovery & Problem Solving",
-      "End-to-End Product Ownership",
-      "Workflow Automation",
+      "Product Discovery",
+      "End-to-End Product Development",
+      "Multi-document Workflows",
       "UX & Interaction Design",
       "Reusable PDF Templates",
-      "Linked Fields & Variables",
-      "Conditional Logic",
+      "Linked Fields & Conditional Logic",
+      "Browser-local Document Processing",
     ],
-    techStack: ["PDF", "Vercel"],
+    techStack: ["React", "TypeScript", "Vite", "Tailwind CSS", "PDF.js", "pdf-lib", "IndexedDB", "Vercel"],
     images: [
       {
+        url: "/beform-meeting-preview.png",
+        caption: "Meeting workflow prototype showing a completed cancellation letter with fictional client data.",
+      },
+      {
         url: "/folio-workspace.png",
-        caption:
-          "Folio's sample template: one client name and address, linked to four locations across the document. Fictional details shown.",
+        caption: "Original editor prototype. A client name and address are each linked to four places in the sample template.",
       },
       {
         url: "/folio-rules.png",
-        caption:
-          "Configurable rules connect a salutation to greetings, translated values and checkboxes without writing code.",
+        caption: "Original rule editor prototype. A salutation updates related greetings, translated values and checkboxes.",
       },
     ],
     links: [
       {
-        label: "Try Folio PDF Editor",
+        label: "Open Beform",
         url: "https://pdfwebapp.vercel.app/",
+      },
+      {
+        label: "Open the PDF editor",
+        url: "https://pdfwebapp.vercel.app/#editor",
       },
     ],
   },
