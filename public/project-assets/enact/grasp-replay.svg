@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="438" viewBox="0 0 840 438" role="img" aria-labelledby="title description">
+  <title id="title">Gripper command and part height during a simulated grasp</title>
+  <desc id="description">The part rises to 120 millimetres. It starts to fall at 1.2 seconds, although the gripper is commanded to hold until 1.8 seconds.</desc>
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="1.1" fill="#829bb6" opacity=".22"/>
+    </pattern>
+    <linearGradient id="area" x2="0" y2="1">
+      <stop stop-color="#ff866b" stop-opacity=".27"/>
+      <stop offset="1" stop-color="#ff866b" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path fill="#19222e" d="M0 0h840v438H0z"/>
+  <rect x="84" y="185" width="672" height="175" fill="url(#grid)"/>
+  <g font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#eef2ff">
+    <text x="35" y="49" font-weight="600">Gripper command</text>
+    <text x="804" y="49" text-anchor="end" fill="#b3bfce" font-size="21">Simulated run</text>
+    <rect x="84" y="72" width="504" height="54" rx="6" fill="#b7a3ff"/>
+    <rect x="591" y="72" width="165" height="54" rx="6" fill="#53627a"/>
+    <text x="336" y="107" text-anchor="middle" fill="#201b36" font-weight="600">Hold</text>
+    <text x="674" y="107" text-anchor="middle" font-weight="600">Open</text>
+    <text x="35" y="173" font-weight="600">Part height <tspan fill="#becbd9" font-weight="400">(mm)</tspan></text>
+    <path d="M84 216H756M84 288H756M84 360H756M84 198V360M252 198V360M756 198V360" fill="none" stroke="#455468" stroke-width="1.4"/>
+    <g fill="#c6d0df" text-anchor="end" font-size="22">
+      <text x="66" y="224">120</text>
+      <text x="66" y="296">60</text>
+      <text x="66" y="368">0</text>
+    </g>
+    <path d="M420 126V360M588 126V360" fill="none" stroke="#b7a3ff" stroke-width="2" stroke-dasharray="5 6"/>
+    <path d="M84 360C154 360 160 216 252 216H420Q442 216 464 360Z" fill="url(#area)"/>
+    <path d="M84 360C154 360 160 216 252 216H420Q442 216 464 360H756" stroke="#ff8e72" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <circle cx="420" cy="216" r="9" stroke="#19222e" stroke-width="4" fill="#ff987c"/>
+    <text x="438" y="193" fill="#ffa68d" font-weight="600">Drop</text>
+    <g font-size="23" text-anchor="middle" fill="#c6d0df">
+      <text x="84" y="402">0 s</text>
+      <text x="252" y="402">0.6 s</text>
+      <text x="420" y="402" fill="#ffa68d">1.2 s</text>
+      <text x="588" y="402" fill="#ccbfff">1.8 s</text>
+      <text x="756" y="402">2.4 s</text>
+    </g>
+  </g>
+</svg>

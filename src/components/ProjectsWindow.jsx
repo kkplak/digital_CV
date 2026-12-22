@@ -9,7 +9,7 @@ import ProjectDetail from './ProjectDetail';
 const workCollections = [
   { id: 'engineering', label: 'Engineering', matches: project => project.portfolioCategories?.includes('engineering') },
   { id: 'design', label: 'Design', matches: project => project.portfolioCategories?.includes('design') },
-  { id: 'ai', label: 'AI-assisted', matches: project => project.portfolioCategories?.includes('ai') },
+  { id: 'ai', label: 'Agentic Work', matches: project => project.portfolioCategories?.includes('ai') },
 ];
 
 const collections = [

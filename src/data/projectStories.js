@@ -1,6 +1,77 @@
 // Editorial copy grounded in each project's existing details, role and focus areas.
 // Use names as keys: the original project data contains duplicate numeric IDs.
 export const projectStories = {
+  'Enact Intelligence': {
+    layout: 'feature',
+    lead: 'In January 2027, I’ll join Enact Intelligence in Zürich as a Robot Operator. My job will be to capture the movements a robot can learn from, down to how the gripper makes contact with a part and when it lets go.',
+    sections: [{
+      heading: 'From a human demonstration to a robot trajectory',
+      paragraphs: [
+        'I’ll prepare the workbench, fit the end effector and use motion capture to guide the robot through repeated tasks. The work ranges from sorting rigid parts to routing flexible cables.',
+        'Consider the block above. The gripper has to approach at the right angle, hold the block steady through the lift and align it with the fixture before releasing it. A cable adds another variable. Picking it up at a different point changes how the free end swings.',
+      ],
+      images: [{
+        url: '/project-assets/enact/pick-and-place.svg',
+        caption: 'A simplified pick-and-place trajectory, from first contact to release.',
+      }],
+    }, {
+      heading: 'Did the gripper open, or did the part slip?',
+      paragraphs: [
+        'I’ll monitor the incoming data, label the recorded trajectories and flag unusual behaviour for engineers and AI researchers. A useful report needs to pinpoint where a run started to go wrong.',
+        'In this example, the part starts falling while the command still says “hold”. I’d flag that interval and check the measured jaw opening against the video. The command alone can’t tell us whether the fingers actually stayed closed.',
+      ],
+      images: [{
+        url: '/project-assets/enact/grasp-replay.svg',
+        caption: 'Illustrative data. The part falls at 1.2 seconds, before the release command at 1.8 seconds.',
+      }],
+    }, {
+      heading: 'Learning how to train and evaluate a policy',
+      paragraphs: [
+        'I’m taking the Hugging Face Robotics Course to prepare for Enact. With LeRobot, I want to inspect a demonstration frame by frame and see how camera images and joint positions pair with the action taken at each step.',
+        'My first experiment would be to train a policy on pick-and-place demonstrations, then move or rotate the part between trials. I’d track grasp success and placement accuracy separately. That would tell me whether a change in pose affects the initial pickup or the final alignment.',
+      ],
+    }, {
+      heading: 'From one robot to a fleet',
+      paragraphs: [
+        'I want to learn how to inspect robot logs in Linux and build tools that replay video, joint states and force readings on a common timeline. Comparing the same task on several robots could help narrow a fault down to one machine’s calibration or a fault shared by the whole fleet.',
+      ],
+    }],
+  },
+  'Travel Notes': {
+    layout: 'feature',
+    lead: 'I built W drodze, a private travel journal for two, to replace a long list in Apple Notes. I wanted to find our next bus in seconds and still be able to look up a favourite restaurant months later.',
+    sections: [{
+      heading: 'Planning a day on the road',
+      paragraphs: [
+        'The next departure sits just below the route. One tap opens the entry and its ticket. I kept the rest of the day in collapsible sections so we can quickly find a hotel address or a dinner reservation on a small screen.',
+      ],
+    }, {
+      heading: 'Splitting expenses',
+      layout: 'screens',
+      paragraphs: [
+        'In the example below, Ola paid €204 and Marek paid €120. Their share comes to €162 each, so Marek owes Ola €42. The app works in whole cents and also lets us split a bill unevenly.',
+      ],
+      images: [{
+        url: '/project-assets/travel-notes/day.jpg',
+        isVertical: true,
+        caption: 'The next bus and daily plan.',
+      }, {
+        url: '/project-assets/travel-notes/expenses.jpg',
+        isVertical: true,
+        caption: 'Shared expenses and balance.',
+      }],
+    }, {
+      heading: 'Keeping edits in sync',
+      paragraphs: [
+        'Both travellers can edit the same journal. Each save checks the version in Supabase. If the other person has made a change, the app offers a backup of the unsaved edits before reloading.',
+      ],
+    }, {
+      heading: 'Working with coding agents',
+      paragraphs: [
+        'I wrote the product brief and used coding agents to build and refine the app. I used Vitest to check who gets the extra cent when a bill won’t divide evenly. In Playwright, I checked that moving a restaurant booking to a different day leaves only one entry in the itinerary.',
+      ],
+    }],
+  },
   'AI Asset Generation': {
     layout: 'feature',
     openingImageCount: 0,

@@ -29,6 +29,11 @@
   font-size: 28px;
 }
 
+.project-card-preview[data-layout="wordmark"] > .project-cover-art {
+  width: 70%;
+}
+
+.project-card-preview[data-layout="wordmark"] > .project-cover-art,
 .project-card-preview[data-layout="contain"] > .project-cover-art {
   object-fit: contain;
 }

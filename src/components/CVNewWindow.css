@@ -130,344 +130,150 @@
 .cvnew-window.dark .cvnew-content::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); background-clip: padding-box; }
 .cvnew-window.dark .cvnew-content::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.3); background-clip: padding-box; }
 
-/* ─── Document ─────────────────────────────────────────────────────── */
-.cvnew-document {
-  max-width: 750px;
-  margin: 0.35rem auto;
-  padding: 0 0 1.5rem;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-  font-size: 13px;
-  line-height: 1.45;
-  color: #1a1a1a;
-  background: #ffffff;
-  min-height: 100%;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+.resume-window {
+  --resume-width: min(800px, 100vw - 24px);
+  width: var(--resume-width);
 }
 
-@media (max-width: 768px) {
-  .cvnew-document {
-    padding: 0 0 1rem;
-  }
-}
-
-/* ─── Header ───────────────────────────────────────────────────────── */
-.cvnew-header {
-  margin-bottom: 0;
-  padding: 1.35rem 1.5rem 1.1rem;
-  background: #03174b;
-}
-
-.cvnew-it-support .cvnew-header {
-  background: #1e3c3c;
-}
-
-@media (max-width: 768px) {
-  .cvnew-header {
-    padding: 1.1rem 1rem 0.95rem;
-  }
-}
-
-.cvnew-name {
-  font-size: 22px;
-  font-weight: 700;
-  margin: 0;
-  letter-spacing: -0.3px;
-  color: #f5f7ff;
-  line-height: 1.1;
-}
-
-.cvnew-title-line {
-  font-size: 14px;
-  font-weight: 700;
-  margin: 0.35rem 0 0.65rem;
-  color: rgba(245, 248, 255, 0.92);
-  line-height: 1.3;
-}
-
-.cvnew-summary {
+.resume-print {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 8px;
+  font: inherit;
   font-size: 12px;
-  font-weight: 400;
-  margin: 0 0 0.75rem;
-  color: rgba(245, 248, 255, 0.92);
-  line-height: 1.45;
-}
-
-.cvnew-contact-line {
-  font-size: 12px;
-  margin: 0 0 0.25rem;
-  color: rgba(226, 232, 255, 0.9);
-  padding-right: 0.25rem;
-}
-
-.cvnew-contact-line a,
-.cvnew-links-line a {
-  color: inherit;
-  text-decoration: none;
-  border-bottom: 0.5px solid currentColor;
-}
-
-.cvnew-contact-line a:hover,
-.cvnew-links-line a:hover { opacity: 0.7; }
-
-.cvnew-links-line {
-  font-size: 12px;
-  margin: 0;
-  color: rgba(216, 225, 255, 0.95);
   font-weight: 500;
-  padding-right: 0.25rem;
-}
-
-.cvnew-separator {
-  color: rgba(179, 195, 255, 0.8);
-}
-
-/* header text is already white in base rules — no dark-mode override needed */
-
-/* ─── Section ──────────────────────────────────────────────────────── */
-.cvnew-section {
-  margin: 0 0 0.7rem;
-}
-
-.cvnew-section + .cvnew-section {
-  margin-top: 0.35rem;
-  border-top: none;
-  padding-top: 0;
-}
-
-.cvnew-section-title {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-  margin: 0 0 0.35rem;
-  padding: 0.38rem 1.2rem;
-  color: #111;
-  background: transparent;
+  color: #24292f;
   border: none;
-  border-bottom: 2px solid #e4e4e4;
-  line-height: 1.2;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
 }
 
-.cvnew-window.dark .cvnew-section-title { color: #111; }
+.resume-window.dark .resume-print { color: white; }
+.resume-print:hover { background: #80808033; }
 
-/* Keep EXPERIENCE heading flush with the first experience row */
-.cvnew-header + .cvnew-section .cvnew-section-title {
-  margin-bottom: 0;
-  border-bottom: none;
+/* Document */
+.cvnew-document {
+  --gutter: 2.2em;
+  max-width: 750px;
+  margin: 0 auto;
+  padding-bottom: 2em;
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  color: #263648;
+  background: white;
+  box-shadow: 0 4px 14px #0001;
 }
 
-.cvnew-section-divider {
-  display: none;
+.cvnew-header {
+  padding: 1.8em var(--gutter) 1.5em;
+  background: #172d48;
+  color: white;
 }
 
-/* paper is always white — keep dark divider */
-.cvnew-window.dark .cvnew-section-divider { background: #1a1a1a; }
+.cvnew-header h1 { font-size: 2.1em; line-height: 1.1; letter-spacing: -0.035em; }
+.cvnew-title-line { margin-top: .2em; font-size: 1.1em; font-weight: 600; color: #afdafc; }
+.cvnew-summary { margin: .85em 0; }
 
-/* ─── Experience ───────────────────────────────────────────────────── */
-.cvnew-exp-item {
-  margin: 0;
-  padding: 0 0 0.5rem;
-  border-bottom: none;
+.cvnew-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35em 1.2em;
+  font-size: .9em;
 }
 
-.cvnew-exp-item:last-child {
-  border-bottom: none;
+.cvnew-contact a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  text-decoration-color: #94b5d5;
 }
 
-.cvnew-exp-header {
+.cvnew-contact a:hover { text-decoration-color: currentColor; }
+.cvnew-document section { margin: 1.5em var(--gutter) 0; }
+.cvnew-document h2 {
+  margin-bottom: .75em;
+  padding-bottom: .35em;
+  border-bottom: 1px solid #c3d6e8;
+  color: #235a8d;
+  font-size: .92em;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.cvnew-row {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-  margin-bottom: 0;
-  padding: 0.42rem 1.2rem;
-  background: #ebebeb;
-  border-bottom: none;
+  gap: 1em;
 }
 
-.cvnew-it-support .cvnew-exp-header {
-  background: #e1e2e6;
-}
-
-.cvnew-exp-role {
-  font-weight: 700;
-  font-size: 13px;
-  color: #111;
-}
-
-.cvnew-window.dark .cvnew-exp-role { color: #111; }
-
-.cvnew-exp-company {
-  font-weight: 400;
-  font-size: 13px;
-  color: #333;
-}
-
-.cvnew-window.dark .cvnew-exp-company { color: #333; }
-
-.cvnew-exp-period {
-  font-size: 11px;
-  color: #666;
-  white-space: nowrap;
+.cvnew-row + .cvnew-row { margin-top: .25em; }
+.cvnew-row h3 { font-size: 1.03em; color: #122a46; }
+.cvnew-row h3 span { font-weight: 500; color: #445975; }
+.cvnew-period {
   flex-shrink: 0;
-}
-
-.cvnew-window.dark .cvnew-exp-period { color: #666; }
-
-.cvnew-exp-bullets {
-  margin: 0.3rem 0 0.28rem 0;
-  padding: 0 1.2rem 0 2rem;
-  list-style: disc;
-}
-
-.cvnew-exp-bullets li {
-  margin-bottom: 0.12rem;
-  color: #333;
-  font-size: 12px;
-  line-height: 1.35;
-  padding: 0;
-}
-
-.cvnew-exp-bullets li strong {
-  font-weight: 700;
-  color: #151515;
-}
-
-.cvnew-window.dark .cvnew-exp-bullets li { color: #333; }
-
-.cvnew-exp-tech {
-  font-size: 10.5px;
-  color: #575592;
-  margin: 0;
-  padding: 0 1.2rem;
-}
-
-.cvnew-window.dark .cvnew-exp-tech { color: #575592; }
-
-.cvnew-tech-label {
+  color: #405d7a;
+  font-size: .89em;
   font-weight: 600;
-  color: #575592;
+  font-variant-numeric: tabular-nums;
 }
 
-.cvnew-window.dark .cvnew-tech-label { color: #575592; }
+.cvnew-exp-item + .cvnew-exp-item { margin-top: 1em; }
+.cvnew-exp-item ul { margin: .3em 0 0 1.25em; }
+.cvnew-exp-item li + li { margin-top: .2em; }
+.cvnew-exp-item li::marker { color: #42709e; }
+.cvnew-skills > div { display: grid; grid-template-columns: 10em 1fr; }
+.cvnew-skills > div + div { margin-top: .3em; }
+.cvnew-skills dt { font-weight: 600; }
 
-/* ─── Skills ───────────────────────────────────────────────────────── */
-.cvnew-skill-row {
-  margin: 0;
-  font-size: 12px;
-  line-height: 1.5;
-  color: #333;
-  padding: 0.22rem 1.2rem;
+@media screen and (max-width: 680px) {
+  .resume-print { min-height: 36px; }
+  .resume-print span { display: none; }
+  .cvnew-document { --gutter: 1.2em; }
+  .cvnew-row { flex-direction: column; gap: .1em; }
+  .cvnew-row + .cvnew-row { margin-top: .65em; }
+  .cvnew-skills > div { display: block; }
+  .cvnew-skills > div + div { margin-top: .6em; }
+  .cvnew-contact { gap: .6em 1em; }
 }
 
-.cvnew-window.dark .cvnew-skill-row { color: #333; }
+@page { size: A4; margin: 10mm 11mm; }
 
-.cvnew-skill-category {
-  font-weight: 700;
-  color: #111;
-}
+@media print {
+  .desktop:has(.resume-window) > :not(.resume-window),
+  .resume-window .cvnew-titlebar { display: none !important; }
 
-.cvnew-window.dark .cvnew-skill-category { color: #111; }
-
-/* ─── Soft Skills ──────────────────────────────────────────────────── */
-.cvnew-soft-skills {
-  font-size: 12px;
-  color: #333;
-  margin: 0;
-  padding: 0.22rem 1.2rem;
-  line-height: 1.5;
-}
-
-.cvnew-window.dark .cvnew-soft-skills { color: #333; }
-
-/* ─── Languages ────────────────────────────────────────────────────── */
-.cvnew-languages {
-  font-size: 12px;
-  color: #333;
-  margin: 0;
-  padding: 0.22rem 1.2rem;
-  line-height: 1.5;
-}
-
-.cvnew-window.dark .cvnew-languages { color: #333; }
-
-/* ─── Education ────────────────────────────────────────────────────── */
-.cvnew-edu-item {
-  margin-bottom: 0;
-  padding: 0.38rem 1.2rem;
-  border-bottom: none;
-}
-
-.cvnew-edu-item:last-child { margin-bottom: 0; }
-
-.cvnew-edu-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-}
-
-.cvnew-edu-info {
-  display: flex;
-  flex-direction: column;
-}
-
-.cvnew-edu-degree {
-  font-weight: 700;
-  font-size: 13px;
-  color: #111;
-}
-
-.cvnew-window.dark .cvnew-edu-degree { color: #111; }
-
-.cvnew-edu-institution {
-  font-size: 12px;
-  color: #555;
-}
-
-.cvnew-window.dark .cvnew-edu-institution { color: #555; }
-
-.cvnew-edu-period {
-  font-size: 11px;
-  color: #666;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-@media (max-width: 768px) {
-  .cvnew-name {
-    font-size: 18px;
+  body:has(.resume-window),
+  #root:has(.resume-window),
+  .desktop:has(.resume-window),
+  .desktop .resume-window,
+  .desktop .resume-window .cvnew-content,
+  .cvnew-document {
+    display: block;
+    position: static;
+    contain: none;
+    width: 100% !important;
+    height: auto !important;
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    background: white;
+    box-shadow: none;
+    border-radius: 0;
+    transition: none;
   }
 
-  .cvnew-title-line {
-    font-size: 12px;
-  }
-
-  .cvnew-section-title {
-    font-size: 10px;
-  }
-
-  .cvnew-exp-bullets li,
-  .cvnew-summary,
-  .cvnew-skill-row,
-  .cvnew-soft-skills,
-  .cvnew-languages,
-  .cvnew-edu-institution,
-  .cvnew-edu-period {
-    font-size: 11px;
-  }
-
-  .cvnew-exp-role,
-  .cvnew-exp-company,
-  .cvnew-edu-degree {
-    font-size: 12px;
-  }
-
-  .cvnew-exp-tech {
-    font-size: 9.5px;
-  }
+  .cvnew-document { --gutter: 0; font-size: 10pt; line-height: 1.3; }
+  .cvnew-header { padding: 0; background: white; color: inherit; }
+  .cvnew-header h1 { color: #122a46; }
+  .cvnew-title-line, .cvnew-contact a { color: #235a8d; }
+  .cvnew-summary { margin: .55em 0; }
+  .cvnew-document section { margin-top: 1em; }
+  .cvnew-document h2 { margin-bottom: .5em; padding-bottom: .2em; }
+  .cvnew-exp-item + .cvnew-exp-item { margin-top: .65em; }
+  .cvnew-exp-item ul { margin-top: .2em; }
+  .cvnew-exp-item li + li { margin-top: .1em; }
 }
-
-.cvnew-window.dark .cvnew-edu-period { color: #666; }

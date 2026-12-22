@@ -1,13 +1,13 @@
 export const cvNewData = {
   name: "Konrad Plak",
-  title: "Software Engineer | Product Development & Accessibility",
-  experience: "5 years",
-  summary: "Software engineer with 5 years of experience across web development and quality assurance. Builds interactive web applications and browser-based games, combining JavaScript, TypeScript and React with accessible interfaces, performance optimisation and technical ownership. Uses AI-assisted development to prototype, refactor, debug and iterate on working products.",
+  title: "Software Engineer | Robotics & Physical AI",
+  summary: [
+    "After five years in software engineering, I’m pursuing a transition into Physical AI. My research into agentic systems has drawn me towards a harder engineering problem — how intelligent systems perceive, act and recover when their decisions have physical consequences.",
+    "At Enact Intelligence, I’ll work directly with the demonstrations that shape robotic behaviour. My long-term ambition is to develop the software, evaluation tools and data infrastructure that help robots perform reliably beyond controlled environments.",
+  ],
 
   contact: {
     location: "Olten, Switzerland",
-    email: "kkplak@gmail.com",
-    phone: "+41 77 291 25 04",
     nationality: "Polish",
     permit: "B",
     linkedin: "https://www.linkedin.com/in/kkplak/",
@@ -16,102 +16,72 @@ export const cvNewData = {
 
   experience_items: [
     {
-      title: "Software Engineer | Web, A11y, Product",
-      company: "tms",
-      companyFull: "tms - McDonald's Happy Meal Digital Team",
-      period: "03.2023 - 10.2026",
+      title: "Robot Operator",
+      companyFull: "Enact Intelligence, Zürich",
+      period: "01.2027",
       bullets: [
-        "Delivered 9 web experiences reaching total over 100 million views for: Nintendo (Super Mario Galaxy), Squishmallows, Disney (Elemental), Marvel (Captain America), Universal Pictures (Jurassic World), Playmobil, TinyTAN (BTS), Roblox (Adopt Me!)",
-        "Led technical delivery of small to mid-scale projects.",
-        "Engineered Game-pad API integration enabling browser-based games to support physical controllers on mobile devices.",
-        "Refactored a core video-driven web game engine, restructuring its architecture to improve performance, stability, and maintainability.",
-        "Built a control customization system with key remapping and customizable UI layout (movable and resizable interface elements).",
-        "Developed web game-play mechanic prototypes (POCs) to validate experimental browser-based mechanics for client projects.",
-        "Produced technical documentation for internal frameworks, enabling Business Analysts and stakeholders to understand system capabilities and apply them in product planning.",
-        "Mentored cross-functional teams (Content, Motion, QA, A11Y, Digital Production, Business Analysts) in preparing development-ready assets and workflows, including repository setup, QA deployments, PR reviews, asset validation, functional ticket definitions while working closely with the Technology Director."
-      ]
+        "I’ll set up workstations, change end effectors and use motion capture to guide robots through assembly, sorting and cable handling tasks. These demonstrations will provide training data for robot learning.",
+        "I’ll check recording quality, annotate trajectories and flag the exact moment a part slips or a cable snags so robotics engineers and AI researchers can review the run.",
+        "I’m taking the Hugging Face Robotics Course to learn how LeRobot pairs camera images and joint positions with the actions a robot takes.",
+      ],
+    },
+    {
+      title: "Software Engineer / Technical Delivery",
+      companyFull: "tms, McDonald’s Happy Meal Digital",
+      period: "Mar 2023 – Oct 2026",
+      bullets: [
+        "Delivered nine web experiences with over 100 million combined views for campaigns including Nintendo, Disney and Marvel.",
+        "Led technical delivery from requirements through release, coordinating QA, accessibility, creative and production teams.",
+        "Refactored a video-driven game engine and added physical controller support via the Gamepad API, including remappable controls.",
+        "Diagnosed browser and device issues, reviewed code and documented framework capabilities for QA and business analysts.",
+      ],
+    },
+    {
+      title: "Software Engineer",
+      companyFull: "Independent contracts & projects",
+      period: "2024 – 2026",
+      bullets: [
+        "Built Beform, a web app an insurance adviser uses in every client meeting. One intake populates multiple PDFs through linked fields and conditional rules. The adviser reviews and exports the documents in the browser.",
+        "Delivered multilingual websites for Protegos, myhealth and FAMA, working directly with owners on requirements and support after launch.",
+      ],
     },
     {
       title: "Frontend Developer",
-      company: "Protegos / myhealth",
-      companyFull: "Protegos / myhealth, contracts",
-      period: "07.2024 - 03.2026",
-      bullets: [
-        "Supported a Swiss insurance brokerage agents with branding, website, and content.",
-        "Helped translate business strategy into structured customer-facing systems."
-      ]
-    },
-    {
-      title: "Frontend Developer",
-      company: "FAMA",
-      companyFull: "FAMA, contract",
-      period: "07.2024 - 03.2026",
-      bullets: [
-        "Co-defined digital strategy with business owners.",
-        "Designed and built a multilingual website for a film production company."
-      ]
-    },
-    {
-      title: "Frontend Developer",
-      company: "Marotino",
       companyFull: "Marotino",
-      period: "01.2022 - 03.2023",
+      period: "Jan 2022 – Mar 2023",
       bullets: [
-        "Developed reusable React components for the Menusso.com platform.",
-        "Seconded by Speednet to lead frontend template development for a redesign project for US client FICO.",
-        "Responsible for structuring, troubleshooting, and creating new layouts for seamless integration with the Drupal environment.",
-        "Accountable for frontend programming tasks, design solutions, and workflow management in JIRA, including time estimation."
-      ]
-    }
+        "Built reusable React components for Menusso. Led frontend work on FICO’s page templates through Speednet and resolved Drupal integration issues.",
+      ],
+    },
+    {
+      title: "Quality Assurance Engineer",
+      companyFull: "Lionbridge Technologies",
+      period: "Jun 2021 – Sep 2021",
+      bullets: [
+        "Reproduced release blockers in Dreams for PlayStation, reported defects to Sony and Media Molecule, and verified fixes through regression testing.",
+      ],
+    },
   ],
 
   skills: [
-    {
-      category: "Web Development",
-      items: "JavaScript, TypeScript, React.js, HTML, CSS, Tailwind, WCAG 2.2 AA/AAA, REST APIs, WordPress, Wix, Vite, GIT, Bitbucket, Vercel, Jenkins, CI/CD, AWS, Axe DevTools, Google Analytics, FFmpeg"
-    },
-    {
-      category: "AI",
-      items: "AI-assisted coding, refactoring, and debugging (GitHub Copilot, Claude Code, GPT Agent), AI-assisted test generation and documentation, Architecture exploration and problem decomposition"
-    },
-    {
-      category: "Design",
-      items: "Figma, Photoshop, Adobe After Effects, Premiere Pro, DaVinci Resolve, Illustrator, Lightroom, Visual Design, UI/UX"
-    },
-    {
-      category: "Workflow",
-      items: "Microsoft 365, JIRA, Confluence, Trello, Airtable, Netsuite"
-    }
+    { category: "Engineering", items: "React, TypeScript, JavaScript, HTML, CSS, REST APIs, Vite, Supabase, Git, CI/CD" },
+    { category: "QA & support", items: "WCAG 2.2, axe DevTools, Playwright, Vitest, log analysis, incident investigation" },
+    { category: "AI tools", items: "Codex, Claude Code, GitHub Copilot, task decomposition, code review and test generation" },
+    { category: "Design & delivery", items: "Figma, Adobe Creative Cloud, Jira, Confluence, Jenkins, Vercel, Microsoft 365" },
   ],
-
-  softSkills: "Problem solving, Critical thinking, Attention to detail, Product mindset, Emotional intelligence, Time management, Curiosity, Cultural awareness, Leadership",
 
   languages: [
     { language: "Polish", level: "native" },
     { language: "English", level: "C1" },
     { language: "German", level: "A2" },
-    { language: "Russian", level: "A2" }
+    { language: "Russian", level: "A2" },
   ],
 
   education: [
-    {
-      degree: "German A2",
-      institution: "ECAP",
-      location: "Olten, Switzerland",
-      period: "2026"
-    },
-    {
-      degree: "Web Development - JavaScript, HTML5, CSS3 & Responsive Design",
-      institution: "University of Michigan",
-      period: "2021 - 2022"
-    },
-    {
-      degree: "Bachelor of Arts",
-      institution: "HfMDK",
-      location: "Frankfurt am Main, Germany",
-      period: "2018 - 2021"
-    }
-  ]
+    { degree: "German A2", institution: "ECAP, Olten", period: "2026" },
+    { degree: "Web Development", institution: "University of Michigan", period: "2021 – 2022" },
+    { degree: "Bachelor of Arts", institution: "HfMDK, Frankfurt am Main", period: "2018 – 2021" },
+  ],
 };
 
 export default cvNewData;

@@ -228,6 +228,12 @@
   .project-card-title { font-size: .95rem; }
 }
 
+@container projects-folder (max-width: 460px) {
+  .projects-filters { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .projects-filters button { grid-column: span 2; padding-inline: 2px; }
+  .projects-filters button:nth-last-child(-n+2) { grid-column: span 3; }
+}
+
 @media (any-pointer: coarse) {
   .projects-filters button { min-height: 44px; }
 }

@@ -344,6 +344,12 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 226px));
 }
+.project-story-section[data-layout="screens"] .is-portrait-set {
+  grid-template-columns: repeat(2, minmax(0, 250px));
+  justify-content: center;
+  text-align: center;
+  --project-portrait-height: 550px;
+}
 .project-layout-identity .project-flow-gallery.is-portrait-set {
   grid-template-columns: repeat(2, minmax(0, 270px));
 }

@@ -1,9 +1,10 @@
 import useWindowAccessibility from '../hooks/useWindowAccessibility';
 import { useState, useRef } from 'react';
 import './CVNewWindow.css';
-import cvNewData from '../data/cvNew';
+import cv from '../data/cvNew';
 
-export default function CVNewWindow({ onClose, onMinimize, onMaximize, isMaximized, theme, data = cvNewData, fileName = 'Konrad_Plak_CV_SE_10.26.pdf', variant = '' }) {
+export default function CVNewWindow({ onClose, onMinimize, onMaximize, isMaximized, theme }) {
+  const fileName = cv.name + ' · CV';
   const [isDragging, setIsDragging] = useState(false);
   const [position, setPosition] = useState({ x: 80, y: 60 });
   const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
@@ -11,7 +12,7 @@ export default function CVNewWindow({ onClose, onMinimize, onMaximize, isMaximiz
   const { windowProps, titleProps } = useWindowAccessibility({ windowRef, onClose, isMaximized, setPosition });
 
   const handleMouseDown = (e) => {
-    if (isMaximized || e.target.closest('.window-controls')) return;
+    if (isMaximized || e.target.closest('button')) return;
     setIsDragging(true);
     const rect = windowRef.current.getBoundingClientRect();
     setDragOffset({ x: e.clientX - rect.left, y: e.clientY - rect.top });
@@ -23,20 +24,6 @@ export default function CVNewWindow({ onClose, onMinimize, onMaximize, isMaximiz
   };
 
   const handleMouseUp = () => setIsDragging(false);
-
-  const d = data;
-
-  const emphasisRegex = /(Nintendo|Squishmallows|Disney|Marvel|Universal Pictures|Playmobil|TinyTAN|Roblox|Game-pad API integration|video-driven web game engine|control customization system|Mentored|Technology Director|FICO|workflow management)/gi;
-  const emphasisCheckRegex = /(Nintendo|Squishmallows|Disney|Marvel|Universal Pictures|Playmobil|TinyTAN|Roblox|Game-pad API integration|video-driven web game engine|control customization system|Mentored|Technology Director|FICO|workflow management)/i;
-
-  const renderWithEmphasis = (text) => {
-    const parts = text.split(emphasisRegex);
-    return parts.map((part, idx) => (
-      emphasisCheckRegex.test(part)
-        ? <strong key={idx}>{part}</strong>
-        : <span key={idx}>{part}</span>
-    ));
-  };
 
   return (
     <>
@@ -50,8 +37,8 @@ export default function CVNewWindow({ onClose, onMinimize, onMaximize, isMaximiz
       <div
         ref={windowRef}
         {...windowProps}
-        className={`cvnew-window ${variant} ${isMaximized ? 'maximized' : ''} ${theme?.windowAppearance || 'dark'}`}
-        style={!isMaximized ? { left: `${position.x}px`, top: `${position.y}px` } : {}}
+        className={`cvnew-window resume-window ${isMaximized ? 'maximized' : ''} ${theme?.windowAppearance || 'dark'}`}
+        style={!isMaximized ? { left: `clamp(0px, ${position.x}px, 100vw - var(--resume-width))`, top: `${position.y}px` } : {}}
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
       >
@@ -63,117 +50,70 @@ export default function CVNewWindow({ onClose, onMinimize, onMaximize, isMaximiz
             <button type="button" aria-label={(isMaximized ? "Restore size of " : "Maximize ") + fileName} title={isMaximized ? "Restore size" : "Maximize"} className="control-btn maximize" onClick={onMaximize}></button>
           </div>
           <div {...titleProps} className="cvnew-window-title">{fileName}</div>
-          <div className="window-controls-spacer"></div>
+          <button type="button" className="resume-print" onClick={() => window.print()} aria-label="Print or save CV as PDF" title="Print or save CV as PDF">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true">
+              <path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h2" />
+            </svg>
+            <span>Print / PDF</span>
+          </button>
         </div>
 
-        {/* Document Content */}
         <div className="cvnew-content">
-          <div className="cvnew-document">
-
-            {/* Header */}
-            <div className="cvnew-header">
-              <h1 className="cvnew-name">{d.name}</h1>
-              <p className="cvnew-title-line">{d.title}</p>
-              {d.summary && <p className="cvnew-summary">{d.summary}</p>}
-              <p className="cvnew-contact-line">
-                {d.contact.location}
-                <span className="cvnew-separator"> | </span>
-                <a href={`mailto:${d.contact.email}`}>{d.contact.email}</a>
-                <span className="cvnew-separator"> | </span>
-                <a href={`tel:${d.contact.phone.replace(/\s/g, '')}`}>{d.contact.phone}</a>
-                <span className="cvnew-separator"> | </span>
-                Nationality: {d.contact.nationality}
-                <span className="cvnew-separator"> | </span>
-                Permit: {d.contact.permit}
-              </p>
-              <p className="cvnew-links-line">
-                <a href={d.contact.portfolio} target="_blank" rel="noopener noreferrer">Portfolio</a>
-                <span className="cvnew-separator"> | </span>
-                <a href={d.contact.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              </p>
-            </div>
-
-            {/* Experience */}
-            <div className="cvnew-section">
-              <h2 className="cvnew-section-title">EXPERIENCE</h2>
-              <div className="cvnew-section-divider"></div>
-              {d.experience_items.map((exp, idx) => (
-                <div key={idx} className="cvnew-exp-item">
-                  <div className="cvnew-exp-header">
-                    <div className="cvnew-exp-role-company">
-                      <span className="cvnew-exp-role">{exp.title},</span>
-                      <span className="cvnew-exp-company"> {exp.companyFull}</span>
-                    </div>
-                    <span className="cvnew-exp-period">{exp.period}</span>
-                  </div>
-                  <ul className="cvnew-exp-bullets">
-                    {exp.bullets.map((bullet, bIdx) => (
-                      <li key={bIdx}>{renderWithEmphasis(bullet)}</li>
-                    ))}
-                  </ul>
-                  {exp.tech && (
-                    <p className="cvnew-exp-tech">
-                      <span className="cvnew-tech-label">Tech:</span> {exp.tech}
-                    </p>
-                  )}
-                </div>
+          <article className="cvnew-document">
+            <header className="cvnew-header">
+              <h1>{cv.name}</h1>
+              <p className="cvnew-title-line">{cv.title}</p>
+              {cv.summary.map(paragraph => (
+                <p className="cvnew-summary" key={paragraph}>{paragraph}</p>
               ))}
-            </div>
-
-            {/* Skills */}
-            <div className="cvnew-section">
-              <h2 className="cvnew-section-title">SKILLS</h2>
-              <div className="cvnew-section-divider"></div>
-              {d.skills.map((skill, idx) => (
-                <div key={idx} className="cvnew-skill-row">
-                  <span className="cvnew-skill-category">{skill.category}:</span>
-                  <span className="cvnew-skill-items"> {skill.items}</span>
-                </div>
-              ))}
-            </div>
-
-            {/* Soft Skills */}
-            {d.softSkills && (
-              <div className="cvnew-section">
-                <h2 className="cvnew-section-title">SOFT SKILLS</h2>
-                <div className="cvnew-section-divider"></div>
-                <p className="cvnew-soft-skills">{d.softSkills}</p>
+              <div className="cvnew-contact">
+                <span>{cv.contact.location}</span>
+                <span>{cv.contact.nationality} citizen · Swiss permit {cv.contact.permit}</span>
+                <a href={cv.contact.portfolio} target="_blank" rel="noopener noreferrer">Portfolio</a>
+                <a href={cv.contact.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
               </div>
-            )}
+            </header>
 
-            {/* Languages */}
-            {d.languages && (
-              <div className="cvnew-section">
-                <h2 className="cvnew-section-title">LANGUAGES</h2>
-                <div className="cvnew-section-divider"></div>
-                <p className="cvnew-languages">
-                  {d.languages.map((l, idx) => (
-                    <span key={idx}>
-                      {l.language} — {l.level}{idx < d.languages.length - 1 ? ', ' : ''}
-                    </span>
-                  ))}
-                </p>
-              </div>
-            )}
-
-            {/* Education */}
-            <div className="cvnew-section">
-              <h2 className="cvnew-section-title">EDUCATION</h2>
-              <div className="cvnew-section-divider"></div>
-              {d.education.map((edu, idx) => (
-                <div key={idx} className="cvnew-edu-item">
-                  <div className="cvnew-edu-header">
-                    <div className="cvnew-edu-info">
-                      <span className="cvnew-edu-degree">{edu.degree}</span>
-                      <span className="cvnew-edu-institution">{edu.institution}{edu.location && `, ${edu.location}`}</span>
-                    </div>
-                    <span className="cvnew-edu-period">{edu.period}</span>
+            <section>
+              <h2>Experience</h2>
+              {cv.experience_items.map(job => (
+                <div className="cvnew-exp-item" key={job.companyFull}>
+                  <div className="cvnew-row">
+                    <h3>{job.title} <span>· {job.companyFull}</span></h3>
+                    <span className="cvnew-period">{job.period}</span>
                   </div>
+                  <ul>{job.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul>
                 </div>
               ))}
-            </div>
+            </section>
 
-          </div>
+            <section>
+              <h2>Skills</h2>
+              <dl className="cvnew-skills">
+                {cv.skills.map(skill => (
+                  <div key={skill.category}>
+                    <dt>{skill.category}</dt>
+                    <dd>{skill.items}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+
+            <section>
+              <h2>Education & training</h2>
+              {cv.education.map(edu => (
+                <div className="cvnew-row" key={edu.degree}>
+                  <p><strong>{edu.degree}</strong> · {edu.institution}</p>
+                  <span className="cvnew-period">{edu.period}</span>
+                </div>
+              ))}
+            </section>
+
+            <section>
+              <h2>Languages</h2>
+              <p>{cv.languages.map(({ language, level }) => `${language} (${level})`).join(' · ')}</p>
+            </section>
+          </article>
         </div>
       </div>
     </>

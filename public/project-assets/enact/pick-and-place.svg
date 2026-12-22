@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" role="img" aria-labelledby="title desc">
+  <title id="title">Pick and place</title>
+  <desc id="desc">Three positions of a gripper as it grasps, carries and releases a block. A dotted arc traces the block’s path from left to right.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.1" fill="#829bb6" opacity=".25"/>
+    </pattern>
+    <linearGradient id="trajectory">
+      <stop stop-color="#ff705d"/>
+      <stop offset=".5" stop-color="#ed71d2"/>
+      <stop offset="1" stop-color="#a68cff"/>
+    </linearGradient>
+    <linearGradient id="metal" x2="0" y2="1">
+      <stop stop-color="#eef3fb"/>
+      <stop offset="1" stop-color="#9aaec7"/>
+    </linearGradient>
+    <g id="wrist" fill="url(#metal)">
+      <path d="M-20 -96h40v22h-40z"/>
+      <rect x="-30" y="-81" width="60" height="9" rx="3"/>
+      <path d="M-51 -69h102l8 8v22H-59v-22z"/>
+      <path d="M-44 -54h88" stroke="#445770" stroke-width="5" stroke-linecap="round"/>
+      <circle cy="-54" r="3" fill="#f2f6fb"/>
+    </g>
+    <g id="jaws" fill="url(#metal)">
+      <path d="M-36 -39h12v54h-6l-6 -9zM36 -39H24v54h6l6 -9z"/>
+    </g>
+    <g id="block">
+      <rect x="-24" y="-24" width="48" height="48" rx="5" fill="currentColor"/>
+      <path d="M-20 -21h40" stroke="white" stroke-opacity=".45" stroke-width="2"/>
+      <circle r="5" fill="#17212d"/>
+    </g>
+  </defs>
+  <path fill="#1a232d" d="M0 0h960v320H0z"/>
+  <path fill="url(#grid)" d="M0 0h960v320H0z"/>
+  <path d="M50 239h860" stroke="#5b6f85" stroke-width="2"/>
+  <path d="M92 237h136m504 0h136" stroke="#a9bacb" stroke-width="5"/>
+  <path d="M160 210C285 210 339 132 480 132S675 210 800 210" fill="none" stroke="url(#trajectory)" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 12"/>
+  <g transform="translate(160 210)">
+    <use href="#wrist"/>
+    <use href="#jaws"/>
+    <use href="#block" color="#ff705d"/>
+  </g>
+  <g transform="translate(480 132)">
+    <use href="#wrist"/>
+    <use href="#jaws"/>
+    <use href="#block" color="#ed71d2"/>
+  </g>
+  <use href="#wrist" x="800" y="176"/>
+  <use href="#jaws" transform="translate(800 176) scale(1.5 1)"/>
+  <use href="#block" x="800" y="210" color="#a68cff"/>
+  <g fill="#f2f4fc" font-family="Helvetica, Arial, sans-serif" font-size="30" text-anchor="middle">
+    <text x="160" y="290">Grasp</text>
+    <text x="480" y="290">Carry</text>
+    <text x="800" y="290">Release</text>
+  </g>
+</svg>

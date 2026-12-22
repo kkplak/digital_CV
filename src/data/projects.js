@@ -1,5 +1,64 @@
 export const projects = [
   {
+    id: 26,
+    name: "Enact Intelligence",
+    projectType: "Robotic Manipulation",
+    portfolioCategories: ["engineering"],
+    date: "01.2027",
+    role: "Robot Operator",
+    description:
+      "Recording demonstrations of robotic manipulation, checking trajectory quality and investigating failed grasps with the robotics team in Zürich.",
+    iconImage: "/project-assets/enact/mark.svg",
+    windowTheme: {
+      image: "/project-assets/enact/wordmark.svg",
+      accent: "#6940ba",
+      accentDark: "#cdb0ff",
+      credit: "Wordmark and icon by Enact Intelligence.",
+      sourceUrl: "https://enact-intelligence.com/",
+    },
+    focusAreas: ["Robot Manipulation", "Motion Capture", "Teleoperation", "Trajectory Annotation", "Data Quality"],
+    images: [{
+      url: "/project-assets/enact/robot-workbench.jpg",
+      caption: "AI-generated concept of a robot aligning a part with a fixture. Enact’s hardware may differ.",
+    }],
+    links: [
+      { label: "Enact Intelligence", url: "https://enact-intelligence.com/" },
+      { label: "Hugging Face Robotics Course", url: "https://huggingface.co/learn/robotics-course/en/unit0/1" },
+      { label: "LeRobot", url: "https://huggingface.co/docs/lerobot/il_robots" },
+      {
+        label: "Robot Operator role",
+        url: "https://jobs.ashbyhq.com/enactintelligence/0f86661e-8fe4-423b-8824-74386e0c39b8",
+      },
+    ],
+  },
+  {
+    id: 27,
+    name: "Travel Notes",
+    portfolioRank: 0,
+    projectType: "Shared Travel Journal",
+    category: "personal",
+    portfolioCategories: ["engineering", "design", "ai"],
+    date: "2026",
+    role: "Product Design & Engineering",
+    description:
+      "W drodze is a private travel journal for two people, with a shared itinerary, tickets, photos and expense tracking.",
+    iconImage: "/project-assets/travel-notes/icon.png",
+    windowTheme: {
+      accent: "#8a4904",
+      accentDark: "#ffc568",
+      position: "center 35%",
+    },
+    focusAreas: ["Mobile UX", "Shared Editing", "Expense Splitting", "Automated Testing"],
+    techStack: ["React", "TypeScript", "Vite", "Supabase", "Vitest", "Playwright"],
+    images: [{
+      url: "/project-assets/travel-notes/home.jpg",
+      caption: "W drodze on desktop, showing a fictional trip to the Italian Alps.",
+      credit: "Landscape photograph by Marek Piwnicki on Unsplash.",
+      sourceLabel: "Mountain ridges at sunset",
+      sourceUrl: "https://unsplash.com/photos/layered-mountain-ranges-at-sunset-with-hazy-sky-McJ01jj2GRQ",
+    }],
+  },
+  {
     id: 23,
     name: "Pokémon 30",
     highlight: true,

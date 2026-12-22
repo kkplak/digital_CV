@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="94 94.65 324 324" role="img" aria-label="Enact Intelligence">
+  <defs>
+    <linearGradient id="enact-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0"
+      gradientTransform="matrix(-75.434262,0,0,-75.434262,538.64653,381.77667)">
+      <stop offset="0" stop-color="#fc4238"/>
+      <stop offset="0.1" stop-color="#f23d6b"/>
+      <stop offset="0.2" stop-color="#eb459e"/>
+      <stop offset="0.3" stop-color="#e34acc"/>
+      <stop offset="0.4" stop-color="#c44fd9"/>
+      <stop offset="0.5" stop-color="#9957cf"/>
+      <stop offset="0.6" stop-color="#6940ba"/>
+      <stop offset="0.7" stop-color="#453894"/>
+      <stop offset="0.8" stop-color="#303670"/>
+      <stop offset="0.9" stop-color="#26304d"/>
+      <stop offset="1" stop-color="#1a232d"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="#1a232d"/>
+  <g transform="matrix(2.55423044417316,0,0,2.55423044417316,-1063.1450840454495,-724.2242464081128)">
+    <path fill="#ffffff" d="M 508.480469 350.40625 L 508.480469 341.597656 L 567.976562 341.597656 L 567.976562 350.394531 Z M 508.480469 350.40625 "/>
+    <path fill="#ffffff" d="M 569.699219 426.402344 L 508.480469 426.402344 L 508.496094 392.242188 L 518.269531 392.242188 L 518.269531 417.585938 L 569.699219 417.605469 Z M 569.699219 426.402344 "/>
+    <path fill="url(#enact-gradient)" d="M 538.644531 386.179688 L 538.644531 377.371094 L 463.210938 377.371094 L 463.210938 386.179688 Z M 538.644531 386.179688 "/>
+  </g>
+</svg>

@@ -1,11 +1,10 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import './Desktop.css';
 import { focusWindow } from '../hooks/useWindowAccessibility';
-import CVWindow from './CVWindow';
+import './CVWindow.css'; // Shared window controls and title bars
 import CVNewWindow from './CVNewWindow';
 import PDFWindow from './PDFWindow';
 import CVsWindow from './CVsWindow';
-import cvItSupportData from '../data/cvItSupport';
 import ProjectsWindow from './ProjectsWindow';
 import SettingsPopup from './SettingsPopup';
 import MemoriesWindow from './MemoriesWindow';
@@ -15,27 +14,17 @@ import TestimonialsWindow from './TestimonialsWindow';
 // import ChallengesWindow from './ChallengesWindow';
 // import ChallengeDetailWindow from './ChallengeDetailWindow';
 import OthersWindow from './OthersWindow';
-import projects, { rankedProjects } from '../data/projects';
+import { rankedProjects } from '../data/projects';
 import { defaultTheme } from '../data/themes';
 import { jamesRecommendation, callumRecommendation, gtRecommendation } from '../data/testimonials';
 // import { getTodayHoliday } from '../data/holidays'; // Festive themes functionality disabled
 
-const jurassicAdProject = projects.find(project => project.name === 'Jurassic World: Chaos Theory');
-
 export default function Desktop() {
   const [isCVOpen, setIsCVOpen] = useState(false);
-  const [isCVNewOpen, setIsCVNewOpen] = useState(false);
-  const [isCVItSupportOpen, setIsCVItSupportOpen] = useState(false);
-  const [isCVsOpen, setIsCVsOpen] = useState(false);
-  const [isITSupportCVsOpen, setIsITSupportCVsOpen] = useState(false);
   const [isRecommendationsOpen, setIsRecommendationsOpen] = useState(false);
   const [isRecommendationsMaximized, setIsRecommendationsMaximized] = useState(false);
   const [selectedRecommendation, setSelectedRecommendation] = useState(null);
   const [isRecommendationMaximized, setIsRecommendationMaximized] = useState(false);
-  const [isCVsMaximized, setIsCVsMaximized] = useState(false);
-  const [isITSupportCVsMaximized, setIsITSupportCVsMaximized] = useState(false);
-  const [isCVNewMaximized, setIsCVNewMaximized] = useState(false);
-  const [isCVItSupportMaximized, setIsCVItSupportMaximized] = useState(false);
   const [isProjectsOpen, setIsProjectsOpen] = useState(false);
   const [isOthersOpen, setIsOthersOpen] = useState(false);
   const [isMemoriesOpen, setIsMemoriesOpen] = useState(false);
@@ -54,7 +43,6 @@ export default function Desktop() {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
   const [projectBrowseOrder, setProjectBrowseOrder] = useState(rankedProjects);
-  const jurassicVideoRef = useRef(null);
   const [theme, setTheme] = useState(defaultTheme);
   // const [festiveThemesEnabled, setFestiveThemesEnabled] = useState(true);
   // const [currentHoliday, setCurrentHoliday] = useState(null);
@@ -91,20 +79,10 @@ export default function Desktop() {
   }, []);
 
 
-  const handleCVsDoubleClick = () => {
-    focusWindow('.cvs-window');
-    setIsCVsOpen(true);
-    if (window.innerWidth <= 768) {
-      setIsCVsMaximized(true);
-    }
-  };
-
-  const handleITSupportCVsDoubleClick = () => {
-    focusWindow('.cvs-window:last-of-type');
-    setIsITSupportCVsOpen(true);
-    if (window.innerWidth <= 768) {
-      setIsITSupportCVsMaximized(true);
-    }
+  const handleCVOpen = () => {
+    focusWindow('.resume-window');
+    setIsCVOpen(true);
+    if (window.innerWidth <= 768) setIsCVMaximized(true);
   };
 
   const handleProjectsDoubleClick = () => {
@@ -161,28 +139,6 @@ export default function Desktop() {
   const handleCVMaximize = () => {
     setIsCVMaximized(!isCVMaximized);
   };
-
-  const handleCVsClose = () => {
-    setIsCVsOpen(false);
-    setIsCVsMaximized(false);
-  };
-
-  const handleCVsMinimize = () => {
-    setIsCVsOpen(false);
-  };
-
-  const handleCVsMaximize = () => {
-    setIsCVsMaximized(!isCVsMaximized);
-  };
-
-  const handleITSupportCVsClose = () => {
-    setIsITSupportCVsOpen(false);
-    setIsITSupportCVsMaximized(false);
-  };
-
-  const handleITSupportCVsMinimize = () => setIsITSupportCVsOpen(false);
-
-  const handleITSupportCVsMaximize = () => setIsITSupportCVsMaximized(!isITSupportCVsMaximized);
 
   const handleProjectsMaximize = () => {
     setIsProjectsMaximized(!isProjectsMaximized);
@@ -321,44 +277,6 @@ export default function Desktop() {
   };
   */
 
-  const handleCVsRestore = () => {
-    focusWindow('.cvs-window');
-    setIsCVsOpen(true);
-    if (window.innerWidth <= 768) {
-      setIsCVsMaximized(true);
-    }
-  };
-
-  const handleCVNewDoubleClick = () => {
-    focusWindow('.cvnew-window:not(.cvnew-it-support)');
-    setIsCVNewOpen(true);
-    if (window.innerWidth <= 768) setIsCVNewMaximized(true);
-  };
-
-  const handleCVNewClose = () => {
-    setIsCVNewOpen(false);
-    setIsCVNewMaximized(false);
-  };
-
-  const handleCVNewMinimize = () => setIsCVNewOpen(false);
-
-  const handleCVNewMaximize = () => setIsCVNewMaximized(!isCVNewMaximized);
-
-  const handleCVItSupportDoubleClick = () => {
-    focusWindow('.cvnew-it-support');
-    setIsCVItSupportOpen(true);
-    if (window.innerWidth <= 768) setIsCVItSupportMaximized(true);
-  };
-
-  const handleCVItSupportClose = () => {
-    setIsCVItSupportOpen(false);
-    setIsCVItSupportMaximized(false);
-  };
-
-  const handleCVItSupportMinimize = () => setIsCVItSupportOpen(false);
-
-  const handleCVItSupportMaximize = () => setIsCVItSupportMaximized(!isCVItSupportMaximized);
-
   const handleProjectsRestore = () => {
     focusWindow('.projects-window');
     setIsProjectsOpen(true);
@@ -418,21 +336,6 @@ export default function Desktop() {
   const handleProjectClick = (project, browseOrder = rankedProjects) => {
     setProjectBrowseOrder(browseOrder);
     setSelectedProject(project);
-  };
-
-  const handleJurassicPreviewPlay = () => {
-    const video = jurassicVideoRef.current;
-    const source = jurassicAdProject?.video?.url;
-    if (!video || !source) return;
-    if (!video.hasAttribute('src')) video.src = source;
-    video.play().catch(() => {});
-  };
-
-  const handleJurassicPreviewPause = () => {
-    const video = jurassicVideoRef.current;
-    if (!video?.hasAttribute('src')) return;
-    video.pause();
-    video.currentTime = 0;
   };
 
   const projectIndex = projectBrowseOrder.indexOf(selectedProject);
@@ -503,47 +406,11 @@ export default function Desktop() {
         </div>
       </div>
 
-      {/* Desktop Icons - Left */}
-      {jurassicAdProject && (
-        <nav className="desktop-icons-left" aria-label="Featured project">
-          <button
-            type="button"
-            className="desktop-icon"
-            onClick={() => {
-              handleProjectsDoubleClick();
-              handleProjectClick(jurassicAdProject);
-            }}
-            onPointerEnter={event => {
-              if (event.pointerType === 'mouse') handleJurassicPreviewPlay();
-            }}
-            onPointerLeave={handleJurassicPreviewPause}
-            onFocus={event => {
-              if (event.currentTarget.matches(':focus-visible')) handleJurassicPreviewPlay();
-            }}
-            onBlur={handleJurassicPreviewPause}
-          >
-            <span className="icon-video-preview">
-              <video
-                ref={jurassicVideoRef}
-                poster="/project-assets/jurassic-desktop-preview.jpg"
-                loop
-                muted
-                playsInline
-                preload="none"
-                aria-hidden="true"
-                className="icon-video"
-              />
-            </span>
-            <span className="icon-label">Jurassic World Japan AD</span>
-          </button>
-        </nav>
-      )}
-
       {/* Desktop Icons */}
       <nav className="desktop-icons" aria-label="Desktop folders">
         <button type="button" 
           className="desktop-icon"
-          onClick={handleCVsDoubleClick}
+          onClick={handleCVOpen}
         >
           <span 
             className="icon-folder"
@@ -582,33 +449,6 @@ export default function Desktop() {
         </button>
       </nav>
 
-      {/* CVs Folder Window */}
-      {isCVsOpen && (
-        <CVsWindow
-          onClose={handleCVsClose}
-          onMinimize={handleCVsMinimize}
-          onMaximize={handleCVsMaximize}
-          isMaximized={isCVsMaximized}
-          items={[
-            { name: 'CV Software Engineer.pdf', onOpen: handleCVNewDoubleClick },
-            { name: 'CV Digital & IT Specialist', type: 'folder', onOpen: handleITSupportCVsDoubleClick }
-          ]}
-          theme={theme}
-        />
-      )}
-
-      {isITSupportCVsOpen && (
-        <CVsWindow
-          onClose={handleITSupportCVsClose}
-          onMinimize={handleITSupportCVsMinimize}
-          onMaximize={handleITSupportCVsMaximize}
-          isMaximized={isITSupportCVsMaximized}
-          title="CV Digital & IT Specialist"
-          items={[{ name: 'Konrad_Plak_CV_TECH_10.26.pdf', onOpen: handleCVItSupportDoubleClick }]}
-          theme={theme}
-        />
-      )}
-
       {/* Recommendations folder */}
       {isRecommendationsOpen && (
         <CVsWindow
@@ -628,33 +468,9 @@ export default function Desktop() {
         />
       )}
 
-      {/* CV new Window */}
-      {isCVNewOpen && (
-        <CVNewWindow
-          onClose={handleCVNewClose}
-          onMinimize={handleCVNewMinimize}
-          onMaximize={handleCVNewMaximize}
-          isMaximized={isCVNewMaximized}
-          theme={theme}
-        />
-      )}
-
-      {isCVItSupportOpen && (
-        <CVNewWindow
-          onClose={handleCVItSupportClose}
-          onMinimize={handleCVItSupportMinimize}
-          onMaximize={handleCVItSupportMaximize}
-          isMaximized={isCVItSupportMaximized}
-          theme={theme}
-          data={cvItSupportData}
-          fileName="Konrad_Plak_CV_TECH_10.26.pdf"
-          variant="cvnew-it-support"
-        />
-      )}
-
       {/* CV Window */}
       {isCVOpen && (
-        <CVWindow 
+        <CVNewWindow
           onClose={handleCVClose}
           onMinimize={handleCVMinimize}
           onMaximize={handleCVMaximize}
@@ -790,9 +606,9 @@ export default function Desktop() {
           ></div> */}
           <div className="dock-divider"></div>
           <button type="button" 
-            className={`dock-item folder ${!isCVsOpen ? 'minimized' : ''}`}
-            onClick={handleCVsRestore}
-            aria-label="CV" title="CV's"
+            className={`dock-item folder ${!isCVOpen ? 'minimized' : ''}`}
+            onClick={handleCVOpen}
+            aria-label="CV" title="CV"
           ></button>
           <button type="button"
             className={`dock-item folder recommendations ${!isRecommendationsOpen ? 'minimized' : ''}`}
