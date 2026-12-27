@@ -1,7 +1,10 @@
+// The first portfolio category sets the default folder. Filters match every category.
 export const projects = [
   {
     id: 26,
     name: "Enact Intelligence",
+    listIcon: { background: "#1a232d", inset: "12%" },
+    listStack: ["Motion Capture", "Teleoperation", "Trajectory Annotation"],
     projectType: "Robotic Manipulation",
     portfolioCategories: ["engineering"],
     date: "01.2027",
@@ -34,6 +37,7 @@ export const projects = [
   {
     id: 27,
     name: "Travel Notes",
+    listStack: ["React", "TypeScript", "Supabase", "Playwright"],
     portfolioRank: 0,
     projectType: "Shared Travel Journal",
     category: "personal",
@@ -61,6 +65,8 @@ export const projects = [
   {
     id: 23,
     name: "Pokémon 30",
+    listIcon: { background: "#ffe58a", inset: "3%" },
+    listStack: ["TypeScript", "React", "Zustand", "Lottie"],
     highlight: true,
     windowTheme: {
       image: "/pokemon30/level-select-sheet.png",
@@ -70,18 +76,18 @@ export const projects = [
       credit: "Nintendo / The Pokémon Company / McDonald's · archived by DogToon64",
       sourceUrl: "https://www.spriters-resource.com/browser_games/pokemonhappymealdigitalexperience/asset/635479/",
     },
-    portfolioRank: 2,
-    iconImage: "/pokemon30/anniversary-mark.svg",
+    portfolioRank: 1,
+    iconImage: "/project-assets/logos/pokemon.svg",
     description:
-      "Led frontend development and technical delivery for the Pokémon 30 collaboration with McDonald's Happy Meal.",
+      "Led software engineering and technical delivery for the Pokémon 30 collaboration with McDonald's Happy Meal.",
     projectType: "Digital Experience",
     portfolioCategories: ["engineering"],
     date: "2026",
-    role: "Lead Frontend Developer / Technical Delivery",
+    role: "Software Engineer / Lead Technical Delivery",
     details:
-      "Led frontend development and technical delivery for the Pokémon 30 collaboration with McDonald's Happy Meal. The campaign connects the physical Happy Meal to a QR-code digital game, where players search a virtual classroom and playground for 15 Pokémon toys.\n\nBuilt with the React and TypeScript stack also used for the Super Mario Galaxy Happy Meal experience. The U.S. campaign launched on 10 November 2026.",
+      "Led software engineering and technical delivery for the Pokémon 30 collaboration with McDonald's Happy Meal. The campaign connects the physical Happy Meal to a QR-code digital game, where players search a virtual classroom and playground for 15 Pokémon toys.\n\nBuilt with the React and TypeScript stack also used for the Super Mario Galaxy Happy Meal experience. The U.S. campaign launched on 10 November 2026.",
     focusAreas: [
-      "Frontend Leadership",
+      "Engineering Leadership",
       "Technical Delivery",
       "Interactive Web Games",
       "React & TypeScript",
@@ -177,6 +183,8 @@ export const projects = [
   {
     id: 22,
     name: "Beform",
+    listIcon: { background: "#657850" },
+    listStack: ["React", "TypeScript", "PDF.js", "IndexedDB"],
     portfolioRank: 4,
     icon: "📄",
     iconImage: "/beform-logo.svg",
@@ -186,10 +194,11 @@ export const projects = [
     category: "personal",
     portfolioCategories: ["engineering", "design", "ai"],
     date: "2026",
-    role: "Product Design & Engineering",
+    role: "System Design & Engineering",
     details:
       "I built Beform for a friend in insurance who uses it during client meetings. What began as a PDF editor with linked fields grew into a dedicated meeting screen that fills multiple insurance forms from one intake. The general PDF editor supports reusable templates, shared variables and conditional rules. Document processing takes place in the browser.",
     focusAreas: [
+      "System Design",
       "Product Discovery",
       "End-to-End Product Development",
       "Multi-document Workflows",
@@ -234,15 +243,17 @@ export const projects = [
     },
     id: 1,
     name: "Nintendo Super Mario Galaxy",
+    listIcon: { background: "#fff", inset: "3%" },
+    listStack: ["TypeScript", "React", "Tone.js", "Framer Motion"],
     portfolioCategories: ["engineering"],
     windowTheme: { accent: "#2264b4", accentDark: "#9bc9ff", position: "center 35%" },
     highlight: true,
-    portfolioRank: 1,
-    iconImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Mario_Series_Logo.svg/960px-Mario_Series_Logo.svg.png",
-    description: "Led frontend development and technical delivery for the global Super Mario Galaxy Happy Meal game.",
+    portfolioRank: 2,
+    iconImage: "/project-assets/logos/super-mario.svg",
+    description: "Led software engineering and technical delivery for the global Super Mario Galaxy Happy Meal game.",
     projectType: "Digital Experience",
     date: "2026",
-    role: "Frontend Developer / Lead Technical Delivery",
+    role: "Software Engineer / Lead Technical Delivery",
     details:
       "Delivered the technical execution of a global Happy Meal digital experience tied to the Super Mario Galaxy collaboration, ensuring performance, stability, and consistency across markets.",
     focusAreas: [
@@ -304,6 +315,8 @@ export const projects = [
   {
     id: 17,
     name: "Web Accessibility Research",
+    listIcon: { symbol: "accessibility", background: "linear-gradient(#4da7ff, #1964df)" },
+    listStack: ["WAI-ARIA", "WCAG 2.2", "VoiceOver", "TalkBack"],
     highlight: true,
     portfolioRank: 6,
     iconImage:
@@ -358,6 +371,8 @@ export const projects = [
   {
     id: 1,
     name: "TinyTAN BTS",
+    listIcon: { background: "#baa2e5", inset: "8%" },
+    listStack: ["TypeScript", "React", "Lottie", "Tone.js"],
     portfolioCategories: ["engineering"],
     windowTheme: { accent: "#7850ac", accentDark: "#d2b0ff", position: "center 40%" },
     highlight: true,
@@ -366,7 +381,7 @@ export const projects = [
     description: "BTS TinyTAN collaboration with McDonald's.",
     projectType: "Web Mobile Game",
     date: "2025",
-    role: "Frontend Developer / Technical Delivery",
+    role: "Software Engineer / Technical Delivery",
     details:
       "Delivered the technical execution of a global Happy Meal digital experience tied to the BTS TinyTAN collaboration, ensuring performance, stability, and consistency across markets.",
     focusAreas: [
@@ -421,18 +436,19 @@ export const projects = [
   {
     id: 2,
     name: "Playmobil",
+    listIcon: { background: "#fff", inset: "4%" },
+    listStack: ["TypeScript", "React", "PlayCanvas", "Tone.js"],
     portfolioCategories: ["engineering"],
     windowTheme: { accent: "#0873a9", accentDark: "#83d6ff", position: "center 40%" },
     highlight: true,
     portfolioRank: 7,
-    iconImage:
-      "https://images.seeklogo.com/logo-png/21/2/playmobil-logo-png_seeklogo-214107.png",
+    iconImage: "/project-assets/logos/playmobil.svg",
     description: "Playmobil collaboration with McDonald's.",
     projectType: "Web Mobile Game",
     date: "2025",
-    role: "Frontend Developer / Technical Delivery",
+    role: "Software Engineer / Technical Delivery",
     details:
-      "Led technical delivery for the Playmobil Happy Meal digital experience, coordinating implementation across regions and aligning with brand and campaign requirements.",
+      "Coordinated implementation of the Playmobil Happy Meal experience across regions, aligning the work with brand and campaign requirements.",
     focusAreas: [
       "3D Development",
       "Requirements Translation (Business → Tech)",
@@ -487,20 +503,16 @@ export const projects = [
   {
     id: 3,
     name: "Jurassic World: Chaos Theory",
+    listIcon: { background: "#172529", inset: "4%" },
+    listStack: ["TypeScript", "React", "8th Wall", "Zustand"],
     portfolioCategories: ["engineering"],
-    cardCover: {
-      layout: "phone",
-      base: "#172122",
-      glow: "#435549",
-      crop: { x: 0, y: 0, width: 524, height: 900, sourceWidth: 1600 },
-    },
     windowTheme: { accent: "#22754e", accentDark: "#94ddb2", position: "center 35%" },
     portfolioRank: 3,
     iconImage: "/jurassic-logo.webp",
     description: "Jurassic World: Chaos Theory Happy Meal promotion.",
     projectType: "Web Mobile Game",
     date: "2024",
-    role: "Frontend Developer / Technical Delivery",
+    role: "Software Engineer / Technical Delivery",
     video: { url: "/JurrasicAD.mp4" },
     details:
       "Created immersive digital experiences for the Jurassic World: Chaos Theory Happy Meal digital experience, featuring interactive elements in 3D VR and AR environments.",
@@ -570,6 +582,8 @@ export const projects = [
 {
   id: 19,
   name: "Movie Nights",
+  listIcon: { background: "#171715" },
+  listStack: ["React", "TypeScript", "Supabase", "TMDB API"],
   portfolioRank: 5,
   icon: "🎬",
   iconImage: "/ai-projects/movie-nights.svg",
@@ -579,9 +593,9 @@ export const projects = [
   category: "personal",
   portfolioCategories: ["engineering", "design", "ai"],
   date: "2026",
-  role: "Product Design & Engineering / AI-assisted Development",
+  role: "Product Design & Engineering / Agentic Development",
   details:
-    "Designed and built Movie Nights to replace my scattered movie and TV tracking notes with a more intuitive, centralized experience. Took ownership of the product from identifying user needs and defining features to designing the interface, integrating services and refining the application through everyday use. Implemented TMDB-powered search and metadata, Supabase authentication and cloud-synced personal libraries, alongside watchlists, ratings, viewing progress and a release calendar. Iterated on navigation, content discovery, visual presentation and mobile usability, balancing useful functionality with a clean, enjoyable experience. Used AI-assisted development to accelerate implementation while guiding product decisions, testing workflows and continuously improving the result.",
+    "Designed and built Movie Nights to replace my scattered movie and TV tracking notes with a more intuitive, centralized experience. Took ownership of the product from identifying user needs and defining features to designing the interface, integrating services and refining the application through everyday use. Implemented TMDB-powered search and metadata, Supabase authentication and cloud-synced personal libraries, alongside watchlists, ratings, viewing progress and a release calendar. Iterated on navigation, content discovery, visual presentation and mobile usability, balancing useful functionality with a clean, enjoyable experience. Used AI coding agents to speed up implementation while guiding product decisions, testing workflows and continuously improving the result.",
   focusAreas: [
     "Product Discovery & Problem Solving",
     "End-to-End Product Ownership",
@@ -589,7 +603,7 @@ export const projects = [
     "UX & Interface Design",
     "API Integration & Data Management",
     "Authentication & Cloud Synchronization",
-    "AI-assisted Development",
+    "Agentic Development",
     "Usability Testing & Iteration",
   ],
   techStack: [
@@ -618,6 +632,7 @@ export const projects = [
 {
   id: 4,
   name: "Galactic Jumpers",
+  listStack: ["React", "JavaScript", "AABB"],
   windowTheme: { accent: "#7145b5", accentDark: "#c9a7ff", position: "center 40%" },
   portfolioRank: 10,
   icon: "👾",
@@ -626,18 +641,18 @@ export const projects = [
     "Turned an early JavaScript platformer prototype into a complete browser game, combining frontend engineering, product design and iterative development.",
   projectType: "Browser Game",
   category: "personal",
-  portfolioCategories: ["engineering", "design", "ai"],
+  portfolioCategories: ["ai", "engineering", "design"],
   date: "2024 prototype → 2026 game",
-  role: "Product Design & Engineering / AI-assisted Development",
+  role: "Product Design & Engineering / Agentic Development",
   details:
-    "Evolved my original JavaScript platformer prototype into Galactic Jumpers, a playable browser adventure featuring three characters with distinct abilities and 18 story chapters. Owned the development process from defining gameplay mechanics and designing the player experience to implementing interactive systems and refining the final product. Built on the original movement and collision detection logic, introducing character abilities, progression, checkpoints, collectibles and persistent save functionality. Used AI-assisted development to accelerate implementation while evaluating technical solutions, testing gameplay, resolving usability issues and iterating on controls, difficulty and overall experience across desktop and mobile.",
+    "Evolved my original JavaScript platformer prototype into Galactic Jumpers, a playable browser adventure featuring three characters with distinct abilities and 18 story chapters. Owned the development process from defining gameplay mechanics and designing the player experience to implementing interactive systems and refining the final product. Built on the original movement and collision detection logic, introducing character abilities, progression, checkpoints, collectibles and persistent save functionality. Used AI coding agents to speed up implementation while evaluating technical solutions, testing gameplay, resolving usability issues and iterating on controls, difficulty and overall experience across desktop and mobile.",
   focusAreas: [
     "End-to-End Product Ownership",
     "Frontend Engineering",
     "Product & Interaction Design",
     "Prototype to Product",
     "Gameplay Systems & Architecture",
-    "AI-assisted Development",
+    "Agentic Development",
     "Cross-Device User Experience",
     "Testing & Iterative Improvement",
   ],
@@ -672,23 +687,25 @@ export const projects = [
  {
   id: 21,
   name: "The Sound Adventures of Roxie",
+  listIcon: { background: "#fff1ce", inset: "6%" },
+  listStack: ["React", "JavaScript", "CSS"],
   portfolioRank: 18,
   iconImage: "/ai-projects/roxie.png",
   description:
     "Designed and built an audio-first browser game, turning a creative concept into an interactive product through rapid prototyping, UX decisions and iterative development.",
   projectType: "Browser Game",
   category: "personal",
-  portfolioCategories: ["engineering", "design", "ai"],
+  portfolioCategories: ["ai", "engineering", "design"],
   date: "2026",
-  role: "Product Design & Engineering / AI-assisted Development",
+  role: "Product Design & Engineering / Agentic Development",
   details:
-    "Took The Sound Adventures of Roxie from an initial concept to a playable browser experience, owning the process from product direction and interaction design to implementation and refinement. Built the experience around a clear product principle: making sound a central part of exploration rather than just background audio. Designed distinct environments, gameplay interactions and visual feedback to support an intuitive, immersive experience. Used AI-assisted development to accelerate prototyping and implementation while directing design decisions, evaluating results, identifying issues and iterating on usability, audio consistency and overall product quality.",
+    "Took The Sound Adventures of Roxie from an initial concept to a playable browser experience, owning the process from product direction and interaction design to implementation and refinement. Built the experience around a clear product principle: making sound a central part of exploration rather than just background audio. Designed distinct environments, gameplay interactions and visual feedback to support an intuitive, immersive experience. Used AI coding agents to prototype and implement changes while directing design decisions, evaluating results, identifying issues and iterating on usability, audio consistency and overall product quality.",
   focusAreas: [
     "Product Thinking & Ownership",
     "Rapid Prototyping",
     "UX & Interaction Design",
     "Frontend Engineering",
-    "AI-assisted Development",
+    "Agentic Development",
     "Iterative Product Development",
     "Testing & Quality Assurance",
     "Audio Experience Design",
@@ -736,16 +753,17 @@ export const projects = [
   {
     id: 5,
     name: "Warner Bros. MultiVersus",
+    listIcon: { background: "#242040", inset: "4%" },
+    listStack: ["TypeScript", "React", "Tone.js"],
     portfolioCategories: ["engineering"],
-    cardCover: { layout: "portrait", base: "#201d35", glow: "#51456b" },
     portfolioRank: 11,
     iconImage: "/multiversus-logo.svg",
     description: "Warner Bros. MultiVersus Happy Meal promotion.",
     projectType: "Web Mobile Game",
     date: "2024",
-    role: "Frontend Developer / Technical Delivery",
+    role: "Software Engineer / Lead Technical Delivery",
     details:
-      "McDonald's Happy Meal campaign featuring Warner Bros. MultiVersus collectibles and digital experience.",
+      "Led technical delivery for the MultiVersus Happy Meal game, from campaign requirements to implementation and QA.",
     focusAreas: [
       "Video Game Engine",
       "Technical Ownership",
@@ -826,17 +844,18 @@ export const projects = [
   {
     id: 6,
     name: "Captain America: Brave New World",
+    listIcon: { src: "/project-assets/captain-red-hulk.webp" },
+    listStack: ["TypeScript", "React", "Zustand"],
     portfolioCategories: ["engineering"],
-    cardCover: { imageIndex: 1, layout: "phone", base: "#182538", glow: "#405573", ratio: .704 },
     portfolioRank: 13,
     iconImage: "https://www.pngall.com/wp-content/uploads/2016/05/Captain-America-PNG-HD.png",
     description:
       "McDonald's Happy Meal campaign featuring Captain America: Brave New World collectibles and digital experience.",
     projectType: "Web Mobile Game",
     date: "2024",
-    role: "Frontend Developer / Technical Delivery",
+    role: "Software Engineer / Lead Technical Delivery",
     details:
-      "Delivered the digital experience supporting the Captain America: Brave New World Happy Meal campaign, ensuring smooth video based web game and campaign timelines.",
+      "Led technical delivery for the video-based web game behind the Captain America: Brave New World Happy Meal campaign.",
     focusAreas: [
       "Video Game Engine",
       "Technical Ownership",
@@ -901,11 +920,13 @@ export const projects = [
   {
     id: 7,
     name: "MyHealth",
+    listIcon: { background: "#226263", inset: "5%" },
+    listStack: ["React", "Figma", "InDesign", "i18n"],
     portfolioRank: 12,
     iconImage: "/myhealth-logo.png",
     description: "Website rebuild, brand collateral, and digital marketing materials for a health services business.",
     projectType: "Website & Digital Marketing",
-    portfolioCategories: ["engineering", "design"],
+    portfolioCategories: ["design", "engineering"],
     date: "2026",
     role: "Frontend Developer / Digital Specialist / UI Designer",
     details:
@@ -942,11 +963,13 @@ export const projects = [
   {
     id: 8,
     name: "FAMA",
+    listIcon: { src: "/project-assets/fama-home.jpg" },
+    listStack: ["React", "JavaScript", "Tailwind CSS"],
     portfolioRank: 17,
     icon: "🎬",
     description: "Designed and built a bilingual website for a film studio, featuring its films, reels and production services.",
     projectType: "Website",
-    portfolioCategories: ["engineering", "design"],
+    portfolioCategories: ["design", "engineering"],
     date: "2024",
     role: "Frontend Developer / Digital Specialist",
     details:
@@ -985,6 +1008,8 @@ export const projects = [
   {
     id: 9,
     name: "Three.js Shaders Case Study",
+    listIcon: { src: "/shader1.png" },
+    listStack: ["Three.js", "WebGL", "GLSL", "React"],
     portfolioRank: 20,
     icon: "🎨",
     description: "WebGL shader visualization case study.",
@@ -1018,15 +1043,16 @@ export const projects = [
   {
     id: 10,
     name: "Disney Elemental",
+    listIcon: { background: "#132e47", inset: "4%" },
+    listStack: ["TypeScript", "React", "Lottie"],
     portfolioCategories: ["engineering"],
-    cardCover: { imageIndex: 3 },
     portfolioRank: 16,
     iconImage: "/elemental-logo.png",
     description:
       "McDonald's Happy Meal campaign featuring Pixar's Elemental movie collectibles and digital experience.",
     projectType: "Web Mobile Game",
     date: "2023",
-    role: "Frontend Developer / Technical Delivery",
+    role: "Software Engineer / Technical Delivery",
     details:
       "Contributed to the delivery of the Elemental Happy Meal digital experience, supporting interactive content and campaign execution across multiple regions.",
     focusAreas: [
@@ -1100,13 +1126,15 @@ export const projects = [
   {
     id: 11,
     name: "Roblox Adopt Me!",
+    listIcon: { background: "#ffda85", inset: "5%" },
+    listStack: ["TypeScript", "React", "Zustand"],
     portfolioCategories: ["engineering"],
     portfolioRank: 15,
     iconImage: "/adoptme-logo.png",
     description: "Adopt Me! partnership campaign with McDonald's Happy Meal.",
     projectType: "Web Mobile Game",
     date: "2023",
-    role: "Frontend Developer / Technical Delivery",
+    role: "Software Engineer / Technical Delivery",
     details:
       "Developed and supported a digital experience for the Roblox Adopt Me! Happy Meal partnership, aligning gameplay elements with brand and product launch requirements.",
     focusAreas: [
@@ -1160,15 +1188,16 @@ export const projects = [
   {
     id: 12,
     name: "Squishmallows",
+    listIcon: { background: "#62bdbf" },
+    listStack: ["TypeScript", "React", "Lottie"],
     portfolioCategories: ["engineering"],
-    cardCover: { layout: "phone", base: "#243f44", glow: "#477670", ratio: .62 },
     portfolioRank: 14,
     iconImage: "/sq-3.png",
     description:
       "McDonald's Happy Meal campaign featuring Squishmallows collectibles and digital experience.",
     projectType: "Web Mobile Game",
     date: "2023",
-    role: "Frontend Developer / Technical Delivery",
+    role: "Software Engineer / Technical Delivery",
     details:
       "Delivered the digital product for McDonald's Squishmallows Happy Meal promotion, creating engaging experience across multiple locales.",
     focusAreas: [
@@ -1247,6 +1276,7 @@ export const projects = [
   {
     id: 13,
     name: "FICO",
+    listIcon: { inset: "6%" },
     portfolioCategories: ["engineering"],
     portfolioRank: 9,
     iconImage: "/fico-logo.png",
@@ -1276,6 +1306,7 @@ export const projects = [
   {
     id: 15,
     name: "Menusso",
+    listIcon: { inset: "10%" },
     portfolioCategories: ["engineering"],
     portfolioRank: 19,
     iconImage: "/menusso-logo.png",
@@ -1314,6 +1345,8 @@ export const projects = [
   {
     id: 14,
     name: "Sony Dreams™",
+    listIcon: { src: "/project-assets/dreams-02.jpg" },
+    listStack: ["PS4 TestKit", "Dreams", "Trello"],
     portfolioRank: 21,
     iconImage:
       "https://assetsio.gnwcdn.com/dreams-logo.png?width=1200&height=1200&fit=crop&quality=100&format=png&enable=upscale&auto=webp",
@@ -1364,7 +1397,8 @@ export const projects = [
   {
     id: 16,
     name: "Zulkefly",
-    cardCover: { layout: "portrait", base: "#262527", glow: "#464343" },
+    listIcon: { symbol: "film", background: "linear-gradient(#9b80dd, #6142ab)" },
+    listStack: ["Premiere Pro", "After Effects", "Resolve"],
     portfolioRank: 24,
     iconImage:
       "https://cdn.brandfetch.io/frontierdanceland.com/fallback/lettermark/theme/dark/h/256/w/256/icon?c=1bfwsmEH20zzEfSNTed",
@@ -1399,22 +1433,24 @@ export const projects = [
   {
     id: 18,
     name: "Konrad's Digital Space",
+    listStack: ["React", "Vite", "CSS", "Codex"],
+    listIcon: { background: "#16161a", inset: "10%" },
     portfolioRank: 23,
     iconImage: "/codeline-logo.png",
     description:
-      "Personal digital CV and portfolio website you are currently viewing, created using AI-assisted design and development workflows.",
+      "My digital CV and portfolio, designed and built with AI coding agents.",
     projectType: "Personal Portfolio Website",
     category: "personal",
     portfolioCategories: ["engineering", "design", "ai"],
     date: "2026",
     role: "Frontend Developer / Digital Specialist",
     details:
-      "Designed and delivered a complete personal website within a single day by leveraging AI-assisted workflows for ideation, layout, and implementation. Defined visual direction, structured content, validated outputs, and iterated rapidly to achieve production-ready quality in a fraction of traditional development time.",
+      "Built the first version of this portfolio in one day. I set the visual direction and organised the content, then worked with AI coding agents on the layout and implementation. I reviewed and tested the changes as I went.",
     focusAreas: [
       "Design Direction",
       "Time-Saving through AI Tools",
       "Web Development",
-      "AI-Assisted Development",
+      "Agentic Development",
       "Prompt Engineering",
       "Content Structuring",
     ],
@@ -1429,7 +1465,6 @@ export const projects = [
   {
     id: 24,
     name: "Personal Logo",
-    cardCover: { useIcon: true, layout: "portrait", base: "#fff", glow: "#fff" },
     iconImage: "/project-assets/personal-logo/mark.svg",
     description: "Logo design for kkplak development and Codeline, with light and dark studies of both marks.",
     projectType: "Logo Design",
@@ -1469,13 +1504,9 @@ export const projects = [
   {
     id: 25,
     name: "AI Asset Generation",
+    listIcon: { src: "/project-assets/ai-asset-generation/person-b-turnaround.webp", position: "right center" },
+    listStack: ["GPT Image", "Higgsfield", "ChatGPT"],
     portfolioRank: 22,
-    cardCover: {
-      image: { url: "/project-assets/ai-asset-generation/person-b-turnaround.webp" },
-      layout: "contain",
-      base: "#9f9698",
-      glow: "#a2989c",
-    },
     iconImage: "/project-assets/ai-asset-generation/train-scene-poster.webp",
     windowTheme: {
       accent: "#80532d",
@@ -1486,7 +1517,7 @@ export const projects = [
     description: "Higgsfield research for a business idea about reliving memories through short, AI-generated stories.",
     projectType: "Generative Media Research",
     category: "personal",
-    portfolioCategories: ["design", "ai"],
+    portfolioCategories: ["ai", "design"],
     date: "2026",
     role: "Creative Direction & AI Research",
     focusAreas: ["Character Design", "Visual Continuity", "Scene Direction", "Video Model Evaluation"],

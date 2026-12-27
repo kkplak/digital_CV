@@ -159,13 +159,13 @@ export const projectStories = {
   'Pokémon 30': {
     layout: 'feature',
     gallery: 'portrait',
-    lead: "I led frontend development and technical delivery for Pokémon 30, a digital game created for the McDonald's Happy Meal collaboration. The experience connects the physical campaign with an interactive browser game.",
+    lead: "I led engineering and technical delivery for Pokémon 30, a browser game for the McDonald’s Happy Meal campaign.",
     sections: [{
       heading: 'From Happy Meal box to Pokémon search',
       paragraphs: ["The campaign takes players from a QR code on their Happy Meal box into a digital search for 15 Pokémon toys hidden around a virtual classroom and playground. The game extends the collect-and-discover idea behind the physical collaboration into an interactive experience."],
     }, {
-      heading: 'Leading the frontend and technical delivery',
-      paragraphs: ["My role combined leading the frontend implementation with technical delivery. I used the same core stack as the Super Mario Galaxy Happy Meal project: React and TypeScript, supported by Vite, Zustand, Framer Motion, Lottie and Tone.js."],
+      heading: 'Engineering the browser game',
+      paragraphs: ["I built the game with React and TypeScript, the same core stack I used for Super Mario Galaxy. I used Zustand for game state, Framer Motion and Lottie for animation, and Tone.js for audio."],
     }, {
       heading: 'Public release',
       paragraphs: ["The U.S. Happy Meal campaign launched on 10 November 2026. The browser game is listed on IGDB as Pokémon Happy Meal Digital Experience, and launch coverage describes the digital search activity reached through the QR code on the packaging."],
@@ -196,7 +196,7 @@ export const projectStories = {
   'Nintendo Super Mario Galaxy': {
     layout: 'feature',
     gallery: 'spread',
-    lead: 'I led the frontend and technical delivery of the Super Mario Galaxy Happy Meal experience, taking the campaign requirements through implementation and a global launch.',
+    lead: 'I led engineering and technical delivery for the Super Mario Galaxy Happy Meal game, from the first campaign requirements through the global launch.',
     sections: [{
       heading: 'Making it work across markets',
       paragraphs: ['My work covered the game engine, accessibility and internationalisation. Alongside programming, I handled quality assurance and worked with the wider team on delivery, with performance, stability and consistency across markets as priorities.'],
@@ -224,15 +224,15 @@ export const projectStories = {
     lead: 'I delivered the web game behind the TinyTAN Happy Meal collaboration, with a focus on performance, stability and a consistent experience across markets.',
     sections: [{
       heading: 'The work behind the campaign',
-      paragraphs: ['I translated business requirements into technical work and contributed across the game engine, accessibility and quality assurance. My role connected the frontend implementation with the wider team’s delivery process through to the global launch.'],
+      paragraphs: ['I translated campaign requirements into changes to the game engine and worked with the team on accessibility and quality assurance through the global launch.'],
     }],
   },
   Playmobil: {
     layout: 'split',
-    lead: 'I led technical delivery for the Playmobil Happy Meal experience, coordinating implementation across regions and keeping the work aligned with the brand and campaign requirements.',
+    lead: 'I coordinated implementation of the Playmobil Happy Meal experience across regions, keeping the work aligned with the campaign requirements.',
     sections: [{
       heading: 'From requirements to a 3D experience',
-      paragraphs: ['The work included 3D development with PlayCanvas and frontend implementation. Accessibility, quality assurance and collaboration across disciplines were part of my responsibilities through delivery.'],
+      paragraphs: ['I used PlayCanvas to build the 3D experience and integrated it into the React app. I worked with the team on accessibility and quality assurance across regions.'],
     }],
   },
   'Jurassic World: Chaos Theory': {
@@ -240,7 +240,7 @@ export const projectStories = {
     lead: 'I developed interactive experiences in 3D, virtual reality and augmented reality for the Jurassic World: Chaos Theory Happy Meal campaign.',
     sections: [{
       heading: 'Taking the campaign into AR and VR',
-      paragraphs: ['My work combined frontend development with the campaign’s AR and VR elements, using a stack that included React and 8th Wall. I also worked on translating requirements, accessibility and quality assurance alongside the wider delivery team.'],
+      paragraphs: ['I used React and 8th Wall to bring the 3D encounters into the browser. I worked with the team to turn campaign requirements into interactions and check accessibility and quality ahead of release.'],
     }],
   },
 'Movie Nights': {
@@ -262,7 +262,7 @@ export const projectStories = {
     heading: 'Iterating through real usage',
     paragraphs: [
       'Using the application regularly became an important part of the development process. I identified friction in navigation, reconsidered how viewing statuses were organised and simplified screens that had become unnecessarily complex.',
-      'AI-assisted development helped me prototype and implement changes quickly, while I remained responsible for defining requirements, evaluating solutions, testing workflows and deciding what improved the experience. The result is a product I continue to use and refine, rather than a one-off technical demo.'
+      'I used AI coding agents to prototype changes. I defined what each change needed to do, reviewed the implementation and tested it against the way I use my library.'
     ],
   }],
 },
@@ -285,7 +285,7 @@ export const projectStories = {
   }, {
     heading: 'Development, testing and iteration',
     paragraphs: [
-      'I used AI-assisted development to accelerate implementation and explore technical approaches, while taking ownership of the game direction, interaction design and overall experience.',
+      'I worked with AI coding agents to explore different implementations of the game mechanics. I chose which changes to keep based on how the game felt during playtesting.',
       'Playtesting exposed issues with movement, collision behaviour, difficulty and level transitions. I worked through these problems iteratively, prioritising changes based on their impact on gameplay rather than simply adding more features. The project demonstrates how I approach evolving an early technical experiment into a complete interactive product, with both the original prototype and finished game available to explore.'
     ],
   }],
@@ -293,7 +293,7 @@ export const projectStories = {
   'Warner Bros. MultiVersus': {
     layout: 'feature',
     gallery: 'spread',
-    lead: 'I took on frontend development and technical delivery for the MultiVersus Happy Meal digital experience, part of the Warner Bros. collaboration with McDonald’s.',
+    lead: 'I led technical delivery for the MultiVersus Happy Meal game, a collaboration between Warner Bros. and McDonald’s.',
     sections: [{
       heading: 'Owning the implementation',
       paragraphs: ['My responsibilities covered the game engine, translating requirements into code, accessibility and quality assurance. I worked across disciplines to carry the technical work through delivery.'],
@@ -302,7 +302,7 @@ export const projectStories = {
   'Captain America: Brave New World': {
     layout: 'feature',
     gallery: 'portrait',
-    lead: 'I delivered the video-based web game supporting the Captain America: Brave New World Happy Meal campaign, handling frontend development and technical delivery alongside the campaign timeline.',
+    lead: 'I led technical delivery for the Captain America: Brave New World Happy Meal campaign and built its video-based web game.',
     sections: [{
       heading: 'A video-led game, delivered for the web',
       paragraphs: ['I worked on the game engine and translated campaign requirements into implementation. Technical ownership also meant working through accessibility and quality assurance with the wider team.'],
@@ -410,7 +410,7 @@ export const projectStories = {
     layout: 'report',
     gallery: 'pair',
     imagePosition: 'top',
-    lead: 'I built the first version of this portfolio in a day, using AI-assisted design and development while making the decisions about its direction, content and behaviour.',
+    lead: 'I built the first version of this portfolio in a day. I designed the desktop experience and worked with AI coding agents to implement it.',
     sections: [{
       heading: 'Directing the work',
       paragraphs: ['I defined the visual direction, organised the content and reviewed the generated implementation. The process involved checking the output and refining it through repeated iterations.'],
@@ -437,7 +437,7 @@ export const projectStories = {
   }, {
     heading: 'Prototyping, testing and refinement',
     paragraphs: [
-      'I used AI-assisted development to translate the concept into an interactive browser game, rapidly experimenting with environments, gameplay mechanics, animations and audio systems. My role involved defining the creative direction, making product decisions, evaluating implementations and identifying what needed improvement.',
+      'I used AI coding agents to prototype changes to the game environments, animations and audio. I played through each version to judge how the sound responded to movement.',
       'Much of the development became an iterative process of playing, listening and refining. I adjusted sound effects that felt out of place, improved environmental consistency and worked through interaction and animation issues discovered during testing. Rather than focusing on adding features, I prioritised the quality and coherence of the experience. Roxie demonstrates how I approach product development when the goal is not just functionality, but creating something people can genuinely enjoy using.'
     ],
   }],

@@ -1,53 +1,96 @@
+import { useId, useLayoutEffect, useRef, useState } from 'react';
 import useWindowAccessibility from '../hooks/useWindowAccessibility';
-import { useId, useLayoutEffect, useState, useRef } from 'react';
-import './ProjectsWindow.css';
 import { rankedProjects } from '../data/projects';
-import ProjectCover from './ProjectCover';
+import ProjectIcon from './ProjectIcon';
 import HighlightBadge from './HighlightBadge';
 import ProjectDetail from './ProjectDetail';
+import './ProjectsWindow.css';
 
-const workCollections = [
-  { id: 'engineering', label: 'Engineering', matches: project => project.portfolioCategories?.includes('engineering') },
-  { id: 'design', label: 'Design', matches: project => project.portfolioCategories?.includes('design') },
-  { id: 'ai', label: 'Agentic Work', matches: project => project.portfolioCategories?.includes('ai') },
+const folders = [
+  { id: 'engineering', label: 'Engineering' },
+  { id: 'design', label: 'Design' },
+  { id: 'ai', label: 'Agentic Work' },
+  { id: 'other', label: 'Other Work' },
 ];
+const filters = [{ id: 'all', label: 'All' }, ...folders];
 
-const collections = [
-  { id: 'all', label: 'All' },
-  ...workCollections,
-  {
-    id: 'other',
-    label: 'Other Work',
-    matches: project => !workCollections.some(collection => collection.matches(project)),
-  },
-];
+function primaryFolder(project) {
+  return project.portfolioCategories?.[0] ?? 'other';
+}
 
-function ProjectCard({ project, onClick }) {
+function getFolders(filter) {
+  const all = filter === 'all';
+  return folders.filter(folder => all || folder.id === filter).map(folder => ({
+    ...folder,
+    projects: rankedProjects.filter(item =>
+      primaryFolder(item) === folder.id || (!all && item.portfolioCategories?.includes(folder.id))
+    ),
+  }));
+}
+
+function ProjectRow({ project, onOpen }) {
   const titleId = useId();
-  const metadataId = useId();
-  const isPersonal = project.category === 'personal';
+  const roleId = useId();
+  const stackId = useId();
+  const yearId = useId();
+  const stack = project.listStack ?? (project.techStack ?? project.focusAreas ?? []).slice(0, 3);
+  const compactCount = project.techStack ? 3 : 2;
+  const years = project.date?.match(/\b\d{4}\b/g) ?? [];
+
   return (
-    <button
-      type="button"
-      className="project-card"
-      aria-labelledby={titleId}
-      aria-describedby={metadataId}
-      onClick={onClick}
-    >
-      <ProjectCover project={project} />
-      <span className="project-card-copy">
-        <span className="project-card-title" id={titleId}>
+    <li>
+      <button
+        type="button"
+        className="project-row"
+        aria-labelledby={titleId}
+        aria-describedby={[roleId, stackId, yearId].join(' ')}
+        onClick={event => onOpen(event, project)}
+      >
+        <ProjectIcon project={project} />
+        <span className="project-row-title" id={titleId}>
           {project.name}
           {project.highlight && <HighlightBadge />}
         </span>
-        <span className="project-card-meta" id={metadataId}>
-          <span className="project-card-scope" data-scope={isPersonal ? 'personal' : 'professional'}>
-            {isPersonal ? 'Personal' : 'Professional'}
-          </span>
-          {project.date && <span> · {project.date}</span>}
+        <span className="project-row-role" id={roleId}>{project.role?.replaceAll(' / ', '\u00a0/ ')}</span>
+        <span className="project-row-stack" id={stackId}>
+          {stack.slice(0, compactCount).join(' · ')}
+          {stack.length > compactCount && <span> · {stack.slice(compactCount).join(' · ')}</span>}
         </span>
-      </span>
-    </button>
+        <span className="project-row-year" id={yearId} title={project.date}>
+          {years.length > 1 && <span>{years[0]}–</span>}{years.at(-1) ?? project.date}
+        </span>
+      </button>
+    </li>
+  );
+}
+
+function ProjectFolder({ folder, expanded, onToggle, onOpen }) {
+  const headingId = useId();
+  const listId = useId();
+  return (
+    <section className="project-folder" aria-labelledby={headingId}>
+      <h2>
+        <button
+          className="project-folder-toggle"
+          type="button"
+          aria-expanded={expanded}
+          aria-controls={listId}
+          onClick={onToggle}
+        >
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+            <path d="m4 2 4 4-4 4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          <span className="project-folder-icon" aria-hidden="true" />
+          <span id={headingId}>{folder.label}</span>
+          <span className="project-folder-count">{folder.projects.length}<span className="a11y-only"> projects</span></span>
+        </button>
+      </h2>
+      <ul role="list" id={listId} hidden={!expanded}>
+        {expanded && folder.projects.map(item => (
+          <ProjectRow key={item.name} project={item} onOpen={onOpen} />
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -59,9 +102,9 @@ export default function ProjectsWindow({
   const [position, setPosition] = useState({ x: 100, y: 64 });
   const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
   const [activeCollection, setActiveCollection] = useState('all');
+  const [collapsed, setCollapsed] = useState([]);
   const windowRef = useRef(null);
   const resultsRef = useRef(null);
-  const activeFilterRef = useRef(null);
   const browsePosition = useRef(null);
   const wasViewingProject = useRef(false);
   const resultsId = useId();
@@ -74,21 +117,32 @@ export default function ProjectsWindow({
       const position = browsePosition.current;
       if (position) {
         resultsRef.current.scrollTop = position.scrollTop;
-        position.card.focus({ preventScroll: true });
+        position.row.focus({ preventScroll: true });
       } else {
-        activeFilterRef.current?.focus({ preventScroll: true });
+        resultsRef.current.focus({ preventScroll: true });
       }
       browsePosition.current = null;
     }
     wasViewingProject.current = Boolean(project);
   }, [project]);
 
-  const collection = collections.find(item => item.id === activeCollection) ?? collections[0];
-  const visibleProjects = collection.matches ? rankedProjects.filter(collection.matches) : rankedProjects;
+  const groups = getFolders(activeCollection);
+  const projectCount = groups.reduce((count, group) => count + group.projects.length, 0);
+
+  const toggleFolder = (id) => {
+    setCollapsed(ids => ids.includes(id) ? ids.filter(item => item !== id) : [...ids, id]);
+  };
+
+  const selectCollection = (id) => {
+    setActiveCollection(id);
+    setCollapsed([]);
+    resultsRef.current.scrollTop = 0;
+  };
 
   const openProject = (event, item) => {
-    browsePosition.current = { card: event.currentTarget, scrollTop: resultsRef.current.scrollTop };
-    onProjectClick(item, visibleProjects);
+    browsePosition.current = { row: event.currentTarget, scrollTop: resultsRef.current.scrollTop };
+    const order = groups.flatMap(group => collapsed.includes(group.id) ? [] : group.projects);
+    onProjectClick(item, order);
   };
 
   const handleMouseDown = (e) => {
@@ -154,37 +208,51 @@ export default function ProjectsWindow({
         <div className="window-content projects-list" hidden={Boolean(project)}>
           <div className="projects-toolbar">
             <div className="projects-filters" role="group" aria-label="Project collections">
-              {collections.map(item => (
+              {filters.map(item => (
                 <button
                   key={item.id}
-                  ref={item.id === collection.id ? activeFilterRef : null}
                   type="button"
-                  aria-pressed={item.id === collection.id}
+                  aria-pressed={item.id === activeCollection}
                   aria-controls={resultsId}
-                  onClick={() => {
-                    setActiveCollection(item.id);
-                    resultsRef.current.scrollTop = 0;
-                  }}
+                  onClick={() => selectCollection(item.id)}
                 >
                   {item.label}
                 </button>
               ))}
             </div>
+            <select
+              className="projects-picker"
+              aria-label="Project collection"
+              aria-controls={resultsId}
+              value={activeCollection}
+              onChange={event => selectCollection(event.target.value)}
+            >
+              {filters.map(item => (
+                <option key={item.id} value={item.id}>
+                  {item.id === 'all' ? 'All categories' : item.label}
+                </option>
+              ))}
+            </select>
+            <p className="projects-result-count" role="status">
+              {projectCount} {projectCount === 1 ? 'project' : 'projects'}
+            </p>
           </div>
 
-          <section className="projects-section" ref={resultsRef} id={resultsId} aria-label="Project results">
-            <p className="projects-result-count" role="status">
-              {visibleProjects.length} {visibleProjects.length === 1 ? 'project' : 'projects'}
-            </p>
-            <div className="projects-grid">
-              {visibleProjects.map(item => (
-                <ProjectCard
-                  key={item.name}
-                  project={item}
-                  onClick={event => openProject(event, item)}
-                />
-              ))}
+          <section className="projects-section" tabIndex={-1} ref={resultsRef} id={resultsId} aria-label="Project results">
+            <div className="projects-columns" aria-hidden="true">
+              <span>Project</span>
+              <span>Tech &amp; tools</span>
+              <span>Year</span>
             </div>
+            {groups.map(group => (
+              <ProjectFolder
+                key={group.id}
+                folder={group}
+                expanded={!collapsed.includes(group.id)}
+                onToggle={() => toggleFolder(group.id)}
+                onOpen={openProject}
+              />
+            ))}
           </section>
         </div>
         {project && <ProjectDetail
