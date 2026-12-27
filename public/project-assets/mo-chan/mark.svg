@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Mo-chan OLED face</title>
+  <rect width="64" height="64" rx="13" fill="#163448"/>
+  <rect x="6" y="12" width="52" height="40" rx="8" fill="#071624" stroke="#f8be84" stroke-width="2.5"/>
+  <path d="M22 29v7m20-7v7" stroke="#62e5ff" stroke-width="9" stroke-linecap="round"/>
+  <path d="M22 28v6m20-6v6" stroke="#e1fbff" stroke-width="4" stroke-linecap="round"/>
+</svg>

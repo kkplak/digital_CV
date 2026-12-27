@@ -37,6 +37,47 @@ export const projectStories = {
       ],
     }],
   },
+  'Mo-chan Desk Robot': {
+    layout: 'feature',
+    lead: 'I’m planning to build Mo-chan, a desk robot designed by Huy Vector. If I send both motors the same command, how straight will the robot actually drive?',
+    sections: [{
+      heading: 'First experiment I’d try',
+      paragraphs: [
+        'I’d start with Huy Vector’s original design and firmware. I’d mark a straight path, line the robot up at the same starting point for ten runs and measure how far it ends up to the left or right after each forward command.',
+        'If it consistently veers to one side, I’d adjust the speed of one motor and repeat the test. I’d compare both the average drift and the spread of the results to see whether the adjustment helps.',
+      ],
+    }],
+  },
+  'Martina Motor Club': {
+    layout: 'feature',
+    lead: 'I’m designing and building the website for Martina Motor Club, a car detailing studio. Drivers can request a quote for removing fine scratches without having to know the term “paint correction”.',
+    sections: [{
+      heading: 'A handbook for car care',
+      paragraphs: [
+        'I use deep green, cream paper and fine gold lines to give the site the feel of a classic car handbook. Each of the seven services pairs a close-up of the work with a short description. Drivers can switch between them by tapping a tab or swiping on mobile.',
+      ],
+      images: [{
+        url: '/project-assets/martina-motor-club/services.jpg',
+        caption: 'The service catalogue showing the body and wheel wash.',
+        isWide: true,
+      }],
+    }, {
+      heading: 'An interactive care plan',
+      paragraphs: [
+        'Drivers can mark issues on an illustrated Porsche 911 or use a checklist. I built both controls around the same set of selections in React. A driver can tap the headlights on the car, add fine scratches from the list and see both treatments in one plan.',
+      ],
+      images: [{
+        url: '/project-assets/martina-motor-club/planner.jpg',
+        caption: 'The diagram and checklist stay in sync as the driver selects treatments.',
+        isWide: true,
+      }],
+    }, {
+      heading: 'Sending the plan to the studio',
+      paragraphs: [
+        'Drivers can download the plan as an image or send it to the studio for a quote. I linked the planner to the form so the selected treatments carry over automatically. A Vercel Function validates each enquiry and saves it as a private JSON file in Vercel Blob.',
+      ],
+    }],
+  },
   'Travel Notes': {
     layout: 'feature',
     lead: 'I built W drodze, a private travel journal for two, to replace a long list in Apple Notes. I wanted to find our next bus in seconds and still be able to look up a favourite restaurant months later.',

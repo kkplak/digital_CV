@@ -151,7 +151,15 @@ export default function ProjectDetail({ project, navigation, onBrowse, onNavigat
                 <ProjectImage key={`${project.name}-${project.iconImage}`} src={project.iconImage} alt="" loading="eager" fallback={project.icon || project.name.slice(0, 2)} />
               </div>
               <div className="project-info">
-                <div className="project-file-meta"><span className="project-type">{getProjectType()}</span>{project.date && <><span className="project-meta-divider" aria-hidden="true" /><span className="project-date">{project.date}</span></>}</div>
+                <div className="project-file-meta">
+                  <span className="project-type">{getProjectType()}</span>
+                  {project.date && (
+                    <>
+                      <span className="project-meta-divider" aria-hidden="true" />
+                      <span className="project-date">{project.date}{project.status && ` (${project.status})`}</span>
+                    </>
+                  )}
+                </div>
                 <h1 className="project-title" ref={headingRef} tabIndex={-1}>{project.name}</h1>
                 {project.role && <p className="project-role"><span>My role</span>{project.role}</p>}
               </div>

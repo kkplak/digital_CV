@@ -7,7 +7,8 @@ import ProjectDetail from './ProjectDetail';
 import './ProjectsWindow.css';
 
 const folders = [
-  { id: 'engineering', label: 'Engineering' },
+  { id: 'robotics', label: 'Robotics' },
+  { id: 'software', label: 'Software' },
   { id: 'design', label: 'Design' },
   { id: 'ai', label: 'Agentic Work' },
   { id: 'other', label: 'Other Work' },
@@ -58,6 +59,7 @@ function ProjectRow({ project, onOpen }) {
         </span>
         <span className="project-row-year" id={yearId} title={project.date}>
           {years.length > 1 && <span>{years[0]}–</span>}{years.at(-1) ?? project.date}
+          {project.status && <small className="project-row-status"> ({project.status})</small>}
         </span>
       </button>
     </li>
