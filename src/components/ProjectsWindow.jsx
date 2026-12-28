@@ -12,22 +12,13 @@ const folders = [
   { id: 'design', label: 'Design' },
   { id: 'ai', label: 'Agentic Work' },
   { id: 'other', label: 'Other Work' },
-];
+].map(folder => ({
+  ...folder,
+  projects: rankedProjects.filter(project =>
+    (project.portfolioCategories ?? ['other']).includes(folder.id)
+  ),
+}));
 const filters = [{ id: 'all', label: 'All' }, ...folders];
-
-function primaryFolder(project) {
-  return project.portfolioCategories?.[0] ?? 'other';
-}
-
-function getFolders(filter) {
-  const all = filter === 'all';
-  return folders.filter(folder => all || folder.id === filter).map(folder => ({
-    ...folder,
-    projects: rankedProjects.filter(item =>
-      primaryFolder(item) === folder.id || (!all && item.portfolioCategories?.includes(folder.id))
-    ),
-  }));
-}
 
 function ProjectRow({ project, onOpen }) {
   const titleId = useId();
@@ -60,6 +51,7 @@ function ProjectRow({ project, onOpen }) {
         <span className="project-row-year" id={yearId} title={project.date}>
           {years.length > 1 && <span>{years[0]}–</span>}{years.at(-1) ?? project.date}
           {project.status && <small className="project-row-status"> ({project.status})</small>}
+          {project.category === 'personal' && <small className="project-row-personal">Personal</small>}
         </span>
       </button>
     </li>
@@ -128,8 +120,8 @@ export default function ProjectsWindow({
     wasViewingProject.current = Boolean(project);
   }, [project]);
 
-  const groups = getFolders(activeCollection);
-  const projectCount = groups.reduce((count, group) => count + group.projects.length, 0);
+  const groups = activeCollection === 'all' ? folders : folders.filter(group => group.id === activeCollection);
+  const projectCount = activeCollection === 'all' ? rankedProjects.length : groups[0].projects.length;
 
   const toggleFolder = (id) => {
     setCollapsed(ids => ids.includes(id) ? ids.filter(item => item !== id) : [...ids, id]);
@@ -141,10 +133,10 @@ export default function ProjectsWindow({
     resultsRef.current.scrollTop = 0;
   };
 
-  const openProject = (event, item) => {
+  const openProject = (event, item, folder) => {
     browsePosition.current = { row: event.currentTarget, scrollTop: resultsRef.current.scrollTop };
-    const order = groups.flatMap(group => collapsed.includes(group.id) ? [] : group.projects);
-    onProjectClick(item, order);
+    // Keep previous and next in the folder the visitor opened, even for shared projects.
+    onProjectClick(item, folder.projects);
   };
 
   const handleMouseDown = (e) => {
@@ -252,7 +244,7 @@ export default function ProjectsWindow({
                 folder={group}
                 expanded={!collapsed.includes(group.id)}
                 onToggle={() => toggleFolder(group.id)}
-                onOpen={openProject}
+                onOpen={(event, item) => openProject(event, item, group)}
               />
             ))}
           </section>

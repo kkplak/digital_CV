@@ -213,7 +213,7 @@
 .project-detail .project-date { font-variant-numeric: tabular-nums; }
 .project-detail .project-title { margin: 0; max-width: 22ch; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif; font-size: clamp(1.85rem, 4.4cqw, 2.55rem); line-height: 1.08; letter-spacing: -.03em; font-weight: 700; color: var(--project-text); overflow-wrap: anywhere; text-wrap: balance; }
 .project-detail .project-layout-split .project-title { font-size: clamp(1.85rem, 4.2cqw, 2.4rem); letter-spacing: -.035em; }
-.project-detail .project-role { margin: 12px 0 0; font-size: 14px; line-height: 1.55; color: var(--project-secondary); }
+.project-detail .project-role { margin: 12px 0 0; text-wrap: balance; font-size: 14px; line-height: 1.55; color: var(--project-secondary); }
 .project-role>span { margin-right: 9px; color: var(--project-muted); font-size: 12px; }
 .project-detail .project-link {
   display: inline-flex;

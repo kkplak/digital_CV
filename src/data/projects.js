@@ -1,4 +1,15 @@
-// The first portfolio category sets the default folder. Filters match every category.
+const roles = {
+  product: "Software Engineer / Product Design",
+  systems: "Software Engineer / System Design",
+  delivery: "Software Engineer / Technical Delivery",
+  deliveryLead: "Software Engineer / Technical Delivery Lead",
+  frontend: "Frontend Developer",
+  frontendLead: "Lead Frontend Developer",
+};
+
+const happyMealType = "Happy Meal Digital Experience";
+
+// Projects appear in every listed folder. Uncategorised work goes in Other Work.
 export const projects = [
   {
     id: 26,
@@ -42,7 +53,7 @@ export const projects = [
     portfolioCategories: ["robotics"],
     date: "2027",
     status: "In progress",
-    role: "Personal Build · Planning",
+    role: "Build Planning",
     description:
       "Planning a personal build of Huy Vector’s Mo-chan to explore motor control and test how consistently the robot moves.",
     iconImage: "/project-assets/mo-chan/mark.svg",
@@ -72,7 +83,7 @@ export const projects = [
     portfolioCategories: ["software", "design"],
     date: "2027",
     status: "In progress",
-    role: "UI/UX Designer & Full-Stack Engineer",
+    role: roles.product,
     description:
       "A website for a car detailing studio with an interactive care planner and a quote request form.",
     iconImage: "/project-assets/martina-motor-club/mark.svg",
@@ -81,7 +92,7 @@ export const projects = [
       accentDark: "#cbe4c8",
       position: "center 48%",
     },
-    focusAreas: ["Visual Design", "Interaction Design", "Service Selection", "Enquiry Handling"],
+    focusAreas: ["UI/UX Design", "Full-Stack Development", "Service Selection", "Enquiry Handling"],
     techStack: ["React", "TypeScript", "Vite", "CSS", "Node.js", "Vercel Functions", "Vercel Blob"],
     images: [{
       url: "/project-assets/martina-motor-club/home.jpg",
@@ -94,12 +105,12 @@ export const projects = [
     id: 27,
     name: "Travel Notes",
     listStack: ["React", "TypeScript", "Supabase", "Playwright"],
-    portfolioRank: 0,
+    portfolioRank: 2,
     projectType: "Shared Travel Journal",
     category: "personal",
     portfolioCategories: ["software", "design", "ai"],
     date: "2026",
-    role: "Product Design & Engineering",
+    role: roles.product,
     description:
       "W drodze is a private travel journal for two people, with a shared itinerary, tickets, photos and expense tracking.",
     iconImage: "/project-assets/travel-notes/icon.png",
@@ -132,14 +143,14 @@ export const projects = [
       credit: "Nintendo / The Pokémon Company / McDonald's · archived by DogToon64",
       sourceUrl: "https://www.spriters-resource.com/browser_games/pokemonhappymealdigitalexperience/asset/635479/",
     },
-    portfolioRank: 1,
+    portfolioRank: 0,
     iconImage: "/project-assets/logos/pokemon.svg",
     description:
       "Led software engineering and technical delivery for the Pokémon 30 collaboration with McDonald's Happy Meal.",
-    projectType: "Digital Experience",
+    projectType: happyMealType,
     portfolioCategories: ["software"],
     date: "2026",
-    role: "Software Engineer / Lead Technical Delivery",
+    role: roles.deliveryLead,
     details:
       "Led software engineering and technical delivery for the Pokémon 30 collaboration with McDonald's Happy Meal. The campaign connects the physical Happy Meal to a QR-code digital game, where players search a virtual classroom and playground for 15 Pokémon toys.\n\nBuilt with the React and TypeScript stack also used for the Super Mario Galaxy Happy Meal experience. The U.S. campaign launched on 10 November 2026.",
     focusAreas: [
@@ -247,10 +258,9 @@ export const projects = [
     description:
       "A local PDF workspace that turns one client intake into a set of completed insurance documents and supports reusable templates for other workflows.",
     projectType: "Document Workflow Application",
-    category: "personal",
     portfolioCategories: ["software", "design", "ai"],
     date: "2026",
-    role: "System Design & Engineering",
+    role: roles.systems,
     details:
       "I built Beform for a friend in insurance who uses it during client meetings. What began as a PDF editor with linked fields grew into a dedicated meeting screen that fills multiple insurance forms from one intake. The general PDF editor supports reusable templates, shared variables and conditional rules. Document processing takes place in the browser.",
     focusAreas: [
@@ -304,12 +314,12 @@ export const projects = [
     portfolioCategories: ["software"],
     windowTheme: { accent: "#2264b4", accentDark: "#9bc9ff", position: "center 35%" },
     highlight: true,
-    portfolioRank: 2,
+    portfolioRank: 1,
     iconImage: "/project-assets/logos/super-mario.svg",
     description: "Led software engineering and technical delivery for the global Super Mario Galaxy Happy Meal game.",
-    projectType: "Digital Experience",
+    projectType: happyMealType,
     date: "2026",
-    role: "Software Engineer / Lead Technical Delivery",
+    role: roles.deliveryLead,
     details:
       "Delivered the technical execution of a global Happy Meal digital experience tied to the Super Mario Galaxy collaboration, ensuring performance, stability, and consistency across markets.",
     focusAreas: [
@@ -380,10 +390,9 @@ export const projects = [
     description:
       "Researching and implementing accessibility features to broaden the reach of web applications.",
     projectType: "Accessibility Research Website",
-    category: "personal",
-    portfolioCategories: ["software", "specialist"],
+    portfolioCategories: ["software"],
     date: "2023 - 2026",
-    role: "Frontend Developer",
+    role: roles.frontend,
     details:
       "Conducted extensive accessibility research and testing across modern assistive technologies and mobile platforms.\n\nEvaluated interfaces using screen readers (VoiceOver, TalkBack), eye-tracking systems, voice control, closed captions, and other accessibility features used by people with disabilities.\n\nTested applications on both Android and iOS, including developer beta releases months before public launch, to understand how upcoming accessibility changes affect web behavior.\n\nIdentified edge cases between browser focus and screen reader virtual cursors, improved keyboard navigation, semantic structure, and ARIA usage, and validated compatibility with evolving assistive technology ecosystems.\n\nDocumented findings and translated them into practical development patterns that improve inclusive user experiences.",
     focusAreas: [
@@ -435,9 +444,9 @@ export const projects = [
     portfolioRank: 8,
     iconImage: "/tinytan-logo.png",
     description: "BTS TinyTAN collaboration with McDonald's.",
-    projectType: "Web Mobile Game",
+    projectType: happyMealType,
     date: "2025",
-    role: "Software Engineer / Technical Delivery",
+    role: roles.delivery,
     details:
       "Delivered the technical execution of a global Happy Meal digital experience tied to the BTS TinyTAN collaboration, ensuring performance, stability, and consistency across markets.",
     focusAreas: [
@@ -500,9 +509,9 @@ export const projects = [
     portfolioRank: 7,
     iconImage: "/project-assets/logos/playmobil.svg",
     description: "Playmobil collaboration with McDonald's.",
-    projectType: "Web Mobile Game",
+    projectType: happyMealType,
     date: "2025",
-    role: "Software Engineer / Technical Delivery",
+    role: roles.delivery,
     details:
       "Coordinated implementation of the Playmobil Happy Meal experience across regions, aligning the work with brand and campaign requirements.",
     focusAreas: [
@@ -566,9 +575,9 @@ export const projects = [
     portfolioRank: 3,
     iconImage: "/jurassic-logo.webp",
     description: "Jurassic World: Chaos Theory Happy Meal promotion.",
-    projectType: "Web Mobile Game",
+    projectType: happyMealType,
     date: "2024",
-    role: "Software Engineer / Technical Delivery",
+    role: roles.delivery,
     video: { url: "/JurrasicAD.mp4" },
     details:
       "Created immersive digital experiences for the Jurassic World: Chaos Theory Happy Meal digital experience, featuring interactive elements in 3D VR and AR environments.",
@@ -649,7 +658,7 @@ export const projects = [
   category: "personal",
   portfolioCategories: ["software", "design", "ai"],
   date: "2026",
-  role: "Product Design & Engineering / Agentic Development",
+  role: roles.product,
   details:
     "Designed and built Movie Nights to replace my scattered movie and TV tracking notes with a more intuitive, centralized experience. Took ownership of the product from identifying user needs and defining features to designing the interface, integrating services and refining the application through everyday use. Implemented TMDB-powered search and metadata, Supabase authentication and cloud-synced personal libraries, alongside watchlists, ratings, viewing progress and a release calendar. Iterated on navigation, content discovery, visual presentation and mobile usability, balancing useful functionality with a clean, enjoyable experience. Used AI coding agents to speed up implementation while guiding product decisions, testing workflows and continuously improving the result.",
   focusAreas: [
@@ -699,7 +708,7 @@ export const projects = [
   category: "personal",
   portfolioCategories: ["ai", "software", "design"],
   date: "2024 prototype → 2026 game",
-  role: "Product Design & Engineering / Agentic Development",
+  role: roles.product,
   details:
     "Evolved my original JavaScript platformer prototype into Galactic Jumpers, a playable browser adventure featuring three characters with distinct abilities and 18 story chapters. Owned the development process from defining gameplay mechanics and designing the player experience to implementing interactive systems and refining the final product. Built on the original movement and collision detection logic, introducing character abilities, progression, checkpoints, collectibles and persistent save functionality. Used AI coding agents to speed up implementation while evaluating technical solutions, testing gameplay, resolving usability issues and iterating on controls, difficulty and overall experience across desktop and mobile.",
   focusAreas: [
@@ -753,7 +762,7 @@ export const projects = [
   category: "personal",
   portfolioCategories: ["ai", "software", "design"],
   date: "2026",
-  role: "Product Design & Engineering / Agentic Development",
+  role: roles.product,
   details:
     "Took The Sound Adventures of Roxie from an initial concept to a playable browser experience, owning the process from product direction and interaction design to implementation and refinement. Built the experience around a clear product principle: making sound a central part of exploration rather than just background audio. Designed distinct environments, gameplay interactions and visual feedback to support an intuitive, immersive experience. Used AI coding agents to prototype and implement changes while directing design decisions, evaluating results, identifying issues and iterating on usability, audio consistency and overall product quality.",
   focusAreas: [
@@ -815,9 +824,9 @@ export const projects = [
     portfolioRank: 11,
     iconImage: "/multiversus-logo.svg",
     description: "Warner Bros. MultiVersus Happy Meal promotion.",
-    projectType: "Web Mobile Game",
+    projectType: happyMealType,
     date: "2024",
-    role: "Software Engineer / Lead Technical Delivery",
+    role: roles.deliveryLead,
     details:
       "Led technical delivery for the MultiVersus Happy Meal game, from campaign requirements to implementation and QA.",
     focusAreas: [
@@ -907,9 +916,9 @@ export const projects = [
     iconImage: "https://www.pngall.com/wp-content/uploads/2016/05/Captain-America-PNG-HD.png",
     description:
       "McDonald's Happy Meal campaign featuring Captain America: Brave New World collectibles and digital experience.",
-    projectType: "Web Mobile Game",
+    projectType: happyMealType,
     date: "2024",
-    role: "Software Engineer / Lead Technical Delivery",
+    role: roles.deliveryLead,
     details:
       "Led technical delivery for the video-based web game behind the Captain America: Brave New World Happy Meal campaign.",
     focusAreas: [
@@ -984,7 +993,7 @@ export const projects = [
     projectType: "Website & Digital Marketing",
     portfolioCategories: ["design", "software"],
     date: "2026",
-    role: "Frontend Developer / Digital Specialist / UI Designer",
+    role: roles.product,
     details:
       "Led the redesign and rebuild of a health services website, creating a clear, contemporary digital presence aligned with the business's new direction. Designed business cards, website interfaces, and supporting digital marketing materials, then delivered the frontend implementation from design through launch.",
     focusAreas: [
@@ -1027,7 +1036,7 @@ export const projects = [
     projectType: "Website",
     portfolioCategories: ["design", "software"],
     date: "2024",
-    role: "Frontend Developer / Digital Specialist",
+    role: roles.product,
     details:
       "Co-defined digital strategy with business owners. Designed and built a multilingual website for a film production company.",
     focusAreas: [
@@ -1073,7 +1082,7 @@ export const projects = [
     category: "personal",
     portfolioCategories: ["software", "design"],
     date: "2024",
-    role: "Frontend Developer",
+    role: roles.frontend,
     details:
       "Developed WebGL-based visualization website demonstrating advanced web graphics capabilities.",
     focusAreas: [
@@ -1106,9 +1115,9 @@ export const projects = [
     iconImage: "/elemental-logo.png",
     description:
       "McDonald's Happy Meal campaign featuring Pixar's Elemental movie collectibles and digital experience.",
-    projectType: "Web Mobile Game",
+    projectType: happyMealType,
     date: "2023",
-    role: "Software Engineer / Technical Delivery",
+    role: roles.delivery,
     details:
       "Contributed to the delivery of the Elemental Happy Meal digital experience, supporting interactive content and campaign execution across multiple regions.",
     focusAreas: [
@@ -1188,9 +1197,9 @@ export const projects = [
     portfolioRank: 15,
     iconImage: "/adoptme-logo.png",
     description: "Adopt Me! partnership campaign with McDonald's Happy Meal.",
-    projectType: "Web Mobile Game",
+    projectType: happyMealType,
     date: "2023",
-    role: "Software Engineer / Technical Delivery",
+    role: roles.delivery,
     details:
       "Developed and supported a digital experience for the Roblox Adopt Me! Happy Meal partnership, aligning gameplay elements with brand and product launch requirements.",
     focusAreas: [
@@ -1251,9 +1260,9 @@ export const projects = [
     iconImage: "/sq-3.png",
     description:
       "McDonald's Happy Meal campaign featuring Squishmallows collectibles and digital experience.",
-    projectType: "Web Mobile Game",
+    projectType: happyMealType,
     date: "2023",
-    role: "Software Engineer / Technical Delivery",
+    role: roles.delivery,
     details:
       "Delivered the digital product for McDonald's Squishmallows Happy Meal promotion, creating engaging experience across multiple locales.",
     focusAreas: [
@@ -1339,7 +1348,7 @@ export const projects = [
     description: "Redesign and frontend development for FICO.com page.",
     projectType: "Company Website",
     date: "2022",
-    role: "Frontend Development Lead",
+    role: roles.frontendLead,
     details:
       "Led frontend development for FICO.com, managing client communication, task planning, time estimation, and delivery coordination.",
     focusAreas: [
@@ -1369,7 +1378,7 @@ export const projects = [
     description: "Menusso, the complete restaurant menu system.",
     projectType: "Company Website Platform",
     date: "2022",
-    role: "Frontend Developer",
+    role: roles.frontend,
     details:
       "Developed frontend components for a restaurant menu management platform, collaborating closely with designers to translate Figma designs into production-ready React interfaces.",
     focusAreas: [
@@ -1410,7 +1419,7 @@ export const projects = [
       "Game creation and user-generated content platform developed by Media Molecule for PlayStation.",
     projectType: "Game QA Project",
     date: "2021",
-    role: "Quality Assurance",
+    role: "Quality Assurance Engineer",
     details:
       "Supported the Dreams game creation system by identifying, documenting, and tracking software defects using a structured bug-tracking workflow. Reported high-impact blockers (S1) and critical issues (S2), collaborated directly with developers on resolution, and monitored fixes through to completion. Participated in regular calls with international stakeholders including Sony and Media Molecule, contributing to clear communication, prioritization, and delivery transparency.",
     focusAreas: [
@@ -1496,10 +1505,9 @@ export const projects = [
     description:
       "My digital CV and portfolio, designed and built with AI coding agents.",
     projectType: "Personal Portfolio Website",
-    category: "personal",
     portfolioCategories: ["software", "design", "ai"],
     date: "2026",
-    role: "Frontend Developer / Digital Specialist",
+    role: roles.product,
     details:
       "Built the first version of this portfolio in one day. I set the visual direction and organised the content, then worked with AI coding agents on the layout and implementation. I reviewed and tested the changes as I went.",
     focusAreas: [
@@ -1524,7 +1532,6 @@ export const projects = [
     iconImage: "/project-assets/personal-logo/mark.svg",
     description: "Logo design for kkplak development and Codeline, with light and dark studies of both marks.",
     projectType: "Logo Design",
-    category: "personal",
     portfolioCategories: ["design"],
     date: "2024",
     role: "Designer",
@@ -1572,7 +1579,6 @@ export const projects = [
     },
     description: "Higgsfield research for a business idea about reliving memories through short, AI-generated stories.",
     projectType: "Generative Media Research",
-    category: "personal",
     portfolioCategories: ["ai", "design"],
     date: "2026",
     role: "Creative Direction & AI Research",

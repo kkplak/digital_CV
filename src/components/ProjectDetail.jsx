@@ -156,12 +156,12 @@ export default function ProjectDetail({ project, navigation, onBrowse, onNavigat
                   {project.date && (
                     <>
                       <span className="project-meta-divider" aria-hidden="true" />
-                      <span className="project-date">{project.date}{project.status && ` (${project.status})`}</span>
+                      <span className="project-date">{project.date}{project.category === 'personal' && ' · Personal'}{project.status && ` (${project.status})`}</span>
                     </>
                   )}
                 </div>
                 <h1 className="project-title" ref={headingRef} tabIndex={-1}>{project.name}</h1>
-                {project.role && <p className="project-role"><span>My role</span>{project.role}</p>}
+                {project.role && <p className="project-role"><span>My role</span>{project.role.replaceAll(' / ', '\u00a0/ ')}</p>}
               </div>
             </div>
           </header>
